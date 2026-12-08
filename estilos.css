@@ -56,13 +56,27 @@ p, h1, h2, h3, figure { margin: 0; }
   --hero-shade: linear-gradient(90deg, #07152b 0%, #07152bed 26%, #07152b65 58%, #07152b0b 100%);
   z-index: -1;
   content: '';
-  background:
-    linear-gradient(to bottom,
-      transparent 42%, #1648831a 56%, #20558c60 72%, #285992c7 88%, var(--hero-fade-blue) 100%),
-    var(--hero-shade);
+  background: var(--hero-blue-fade), var(--hero-shade);
+  --hero-blue-fade: linear-gradient(to bottom,
+    transparent 42%, #1648831a 56%, #20558c60 72%, #285992c7 88%, var(--hero-fade-blue) 100%);
 }
 .home-hero + .projects {
   background: linear-gradient(to bottom, var(--hero-fade-blue) 0%, #608abc 20%, #b7cde9 48%, #e8f0fa 72%, var(--white) 100%) top / 100% clamp(4.6rem, 8.5vw, 8rem) no-repeat, var(--white);
+}
+@media (min-width: 681px) {
+  .home-hero::after {
+    --hero-blue-fade: linear-gradient(to bottom,
+      transparent 27%, #15478340 43%, #215a948c 58%, #2b619cd5 75%, var(--hero-fade-blue) 95%);
+  }
+  .home-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    backdrop-filter: blur(13px);
+    mask-image: linear-gradient(to bottom, transparent 30%, #0003 49%, #000c 73%, #000 91%);
+  }
 }
 .hero-inner { padding-block: 4.4rem 5.25rem; }
 .hero-copy { max-width: 37rem; animation: headline-in .65s ease-out both; }
