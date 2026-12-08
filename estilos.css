@@ -191,7 +191,8 @@ details a { color: var(--blue); font-weight: 700; }
 .page-intro-inner { display: grid; align-items: center; gap: clamp(1.5rem, 5vw, 4.5rem); }
 .page-intro-image .page-intro-inner { grid-template-columns: minmax(0, 1fr) minmax(0, .93fr); }
 .page-intro h1 { max-width: 16ch; font-size: clamp(3rem, 5.9vw, 6rem); line-height: .96; letter-spacing: -.062em; text-wrap: balance; }
-.page-intro img { width: 100%; height: auto; aspect-ratio: 1.53; object-fit: cover; border-radius: 16px; }
+.page-intro :is(img, video) { width: 100%; height: auto; aspect-ratio: 1.53; object-fit: cover; border-radius: 16px; }
+.history-loop-video { display: block; background: #fff; box-shadow: 0 22px 55px #020b1a52, 0 0 0 1px #cbd9e94d; }
 .lead { max-width: 54ch; margin-top: 1rem; font-size: clamp(1.05rem, 1.7vw, 1.25rem); color: var(--muted); }
 .page-intro .lead { color: #e2eeff; }
 .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.05rem; margin: 1.85rem 0 0; padding: 0; list-style: none; }
@@ -511,60 +512,3 @@ details a { color: var(--blue); font-weight: 700; }
   .project-card:focus-within .card-cover img { transform: none; }
 }
 
-/* Transición audiovisual al entrar en la historia de la Fundación */
-html.history-transition-running,
-html.history-transition-running body { overflow: hidden; }
-
-.history-transition {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  background: radial-gradient(circle at center, #ffffff 0 42%, #edf3fa 72%, #b4c9e0 100%);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity .42s ease, visibility .42s ease;
-}
-
-.history-transition[hidden] { display: none; }
-.history-transition.is-visible { opacity: 1; visibility: visible; }
-
-.history-transition video {
-  width: 100%;
-  height: 100%;
-  border: 0;
-  background: #fff;
-  object-fit: contain;
-}
-
-.history-transition-skip {
-  position: absolute;
-  top: clamp(1rem, 3vw, 2rem);
-  right: clamp(1rem, 3vw, 2rem);
-  min-height: 44px;
-  padding: .62rem 1rem;
-  border: 1px solid #90a8c3;
-  border-radius: 999px;
-  background: #07152bd9;
-  color: #f7fbff;
-  font: 700 .82rem/1 var(--sans);
-  letter-spacing: .035em;
-  cursor: pointer;
-  box-shadow: 0 10px 30px #07152b2e;
-  backdrop-filter: blur(8px);
-  transition: color .22s ease, border-color .22s ease, background-color .22s ease, transform .22s ease;
-}
-
-.history-transition-skip:is(:hover, :focus-visible) {
-  border-color: #e7f2ff;
-  background: #eef5fc;
-  color: #07152b;
-  transform: translateY(-2px);
-}
-
-@media (max-width: 680px) {
-  .history-transition { background: #fff; }
-  .history-transition-skip { top: .85rem; right: .85rem; }
-}
