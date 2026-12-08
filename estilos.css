@@ -76,7 +76,7 @@ p, h1, h2, h3, figure { margin: 0; }
     transparent 42%, #1648831a 56%, #20558c60 72%, #285992c7 88%, var(--hero-fade-blue) 100%);
 }
 .home-hero + .projects {
-  background: linear-gradient(to bottom, var(--hero-fade-blue) 0%, #608abc 20%, #aebfd4 48%, #d5dce4 72%, var(--page-silver-light) 100%) top / 100% clamp(4.6rem, 8.5vw, 8rem) no-repeat, transparent;
+  background: linear-gradient(to bottom, var(--hero-fade-blue) 0%, #608abc 20%, #aebfd4 48%, #c4ccd5 72%, var(--page-silver) 100%) top / 100% clamp(4.6rem, 8.5vw, 8rem) no-repeat, transparent;
 }
 @media (min-width: 681px) {
   .home-hero::after {
@@ -179,28 +179,7 @@ details[open] summary::after { transform: translateY(4px) rotate(225deg); }
 details p { color: var(--muted); padding-bottom: .95rem; }
 details a { color: var(--blue); font-weight: 700; }
 
-.contact {
-  --blue-section-fade-height: clamp(7rem, 11vw, 10rem);
-  position: relative;
-  margin-top: var(--blue-section-fade-height);
-  color: var(--white);
-  background: radial-gradient(ellipse at 84% 7%, #174988, transparent 67%), var(--navy);
-}
-.contact::before {
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  bottom: 100%;
-  height: var(--blue-section-fade-height);
-  pointer-events: none;
-  background: linear-gradient(to bottom,
-    transparent 0%,
-    #1a47750d 15%,
-    #17436f3d 36%,
-    #12395f8c 59%,
-    #0e2e51d9 82%,
-    var(--navy) 100%);
-}
+.contact { color: var(--white); background: radial-gradient(ellipse at 84% 7%, #174988, transparent 67%), var(--navy); }
 .contact-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, .65fr); align-items: center; }
 .contact-grid p:not(.section-label) { margin-top: 1rem; color: #e4effe; max-width: 55ch; }
 .contact-addresses { padding-left: 1.4rem; border-left: 1px solid #b6d5f86b; }
