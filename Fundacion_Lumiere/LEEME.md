@@ -1,14 +1,15 @@
-# Fundación Lumière
+# Fundación Lumière · Contenidos de la web oficial
 
-## Abrir la propuesta
+## Abrir en local
 
-Descomprime el ZIP y abre `index.html` en el navegador. Para editar el contenido, abre la carpeta completa en VS Code. El diseño se comparte en `estilos.css` y el comportamiento del menú y de los filtros está en `script.js`. Las imágenes WebP están en `assets/`.
+Descomprime la carpeta y abre `index.html`. La web usa HTML, CSS y JavaScript. Incluye la portada, las siete páginas de información y el micrositio público `jornadas/index.html`. En el navegador local puedes rellenar los dos formularios y probar sus campos. El envío solo está configurado para el dominio oficial.
 
-## Mantener el dominio
+## Publicar conservando www.fundacionlumiere.org
 
-El rediseño está preparado para `https://www.fundacionlumiere.org/`. Usa los nombres públicos de la web actual: `index.html`, `portfolio.html`, `jornadaseyv.html`, `jornadason.html`, `historia.html`, `myvalores.html`, `objetivos.html` y `galardones.html`. También conserva los enlaces de portada a `#services`, `#about` y `#contacto`.
+Haz una copia del alojamiento actual y publica primero en un entorno de prueba. Conserva los nombres de las páginas, la carpeta `/jornadas/` y cualquier servicio privado o recurso del servidor relacionado con las jornadas. Si cambias de alojamiento, comprueba los registros DNS de la web y del correo, el certificado HTTPS y el encaminamiento existente.
 
-- Antes de publicar, guarda una copia del sitio actual y averigua dónde se sirve `/jornadas/`. El ZIP enlaza esa ruta y la aplicación existente necesita seguir disponible bajo esa dirección si la Fundación la utiliza. Comprueba las demás rutas y recursos que deban seguir disponibles.
-- Puedes subir los archivos al alojamiento que ya sirve el dominio. Si se cambia de alojamiento, revisa el DNS web, el certificado HTTPS y el encaminamiento de `/jornadas/`. Conserva la configuración del correo del dominio.
-- Confirma con la Fundación los textos, los canales de contacto y el procedimiento de donación. La propuesta utiliza correo y teléfono y remite las consultas sobre donaciones al correo de la Fundación. Las fotos son ilustrativas.
-- Retira la etiqueta `noindex, nofollow` de los HTML cuando la versión se apruebe para publicación. Después, comprueba los enlaces y la indexación en el dominio definitivo.
+- El formulario de la portada usa `POST /contact/form-handler.php`. El formulario de reserva de Jornadas Online usa `POST /jornadas/php/contact.php`. Son los destinos del sitio oficial. Conserva esos servicios junto con la configuración de correo o conecta servicios equivalentes. Los archivos PHP privados no forman parte del ZIP. Comprueba con la Fundación la recepción real de ambos mensajes antes de publicar.
+- Revisa que el QR oficial de donación siga siendo el vigente. El ZIP contiene la imagen publicada en la portada original.
+- El mapa y la imagen de recortes de prensa de las jornadas presenciales no se pudieron recuperar del origen. Los listados de ciudades y medios sí están incluidos.
+- Los testimonios de Jornadas Online conservan las atribuciones «Colegio XXXX» o «Colegio XXX» de la página pública. Si la Fundación tiene atribuciones revisadas, actualízalas antes de publicar.
+- Elimina `noindex, nofollow` de las páginas cuando la versión pública esté aprobada. Comprueba los enlaces y la indexación en el dominio definitivo.

@@ -95,3 +95,51 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
   const elements = document.querySelectorAll('.project-card, .story-photo, .steps > li, .timeline > li');
   elements.forEach((element) => entranceObserver.observe(element));
 }
+
+const productionHost = location.origin === 'https://www.fundacionlumiere.org' ||
+  location.origin === 'https://fundacionlumiere.org';
+
+for (const form of document.querySelectorAll('[data-contact-form]')) {
+  const previewNote = form.querySelector('[data-form-preview]');
+  const status = form.querySelector('[data-form-status]');
+  const submitButton = form.querySelector('button[type="submit"]');
+  previewNote.hidden = productionHost;
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    if (!productionHost) {
+      status.textContent = 'Campos validados. El mensaje no se envía desde la vista previa.';
+      return;
+    }
+
+    submitButton.disabled = true;
+    status.textContent = 'Enviando…';
+    const fields = new URLSearchParams(new FormData(form));
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: fields,
+        mode: 'same-origin',
+        redirect: 'error'
+      });
+      if (!response.ok) throw new Error('El servicio de contacto no está disponible.');
+
+      const result = await response.text();
+      if (!result.trim() || /<(?:!doctype|html|head|body)\b/i.test(result)) {
+        throw new Error('El servidor no ha confirmado el envío.');
+      }
+
+      const message = new DOMParser().parseFromString(result, 'text/html');
+      message.querySelectorAll('script,style').forEach((node) => node.remove());
+      const reply = message.body.textContent.trim();
+      if (!reply) throw new Error('El servidor no ha confirmado el envío.');
+      status.textContent = reply;
+    } catch (error) {
+      status.textContent = 'No se ha podido confirmar el envío. Puedes contactar por teléfono o correo electrónico.';
+    } finally {
+      submitButton.disabled = false;
+    }
+  });
+}
