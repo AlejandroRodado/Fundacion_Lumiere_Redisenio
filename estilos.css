@@ -76,7 +76,15 @@ p, h1, h2, h3, figure { margin: 0; }
     transparent 42%, #1648831a 56%, #20558c60 72%, #285992c7 88%, var(--hero-fade-blue) 100%);
 }
 .home-hero + .projects {
-  background: linear-gradient(to bottom, var(--hero-fade-blue) 0%, #608abc 20%, #aebfd4 48%, #c4ccd5 72%, var(--page-silver) 100%) top / 100% clamp(4.6rem, 8.5vw, 8rem) no-repeat, transparent;
+  margin-top: -1px;
+  background: linear-gradient(to bottom,
+    var(--hero-fade-blue) 0,
+    #537dab 2.4rem,
+    #819dbd 5.2rem,
+    #aebdcd 8.3rem,
+    #c9d1da 11.5rem,
+    #d5dbe2cc 14.5rem,
+    transparent 19rem);
 }
 @media (min-width: 681px) {
   .home-hero::after {
