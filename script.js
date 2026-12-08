@@ -62,26 +62,6 @@ window.addEventListener('hashchange', openLinkedDetails);
 openLinkedDetails();
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const hero = document.querySelector('.home-hero');
-const motionButton = hero?.querySelector('.motion-toggle');
-
-if (motionButton) {
-  let motionPaused = false;
-
-  function updateHeroMotion() {
-    motionButton.hidden = reducedMotion.matches;
-    hero.classList.toggle('motion-enabled', !motionPaused && !reducedMotion.matches);
-    motionButton.textContent = motionPaused ? 'Reanudar luces' : 'Pausar luces';
-  }
-
-  motionButton.addEventListener('click', () => {
-    motionPaused = !motionPaused;
-    updateHeroMotion();
-  });
-
-  reducedMotion.addEventListener('change', updateHeroMotion);
-  updateHeroMotion();
-}
 
 if ('IntersectionObserver' in window && !reducedMotion.matches) {
   const entranceObserver = new IntersectionObserver((entries) => {
