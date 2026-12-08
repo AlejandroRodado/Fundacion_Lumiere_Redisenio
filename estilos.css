@@ -179,7 +179,28 @@ details[open] summary::after { transform: translateY(4px) rotate(225deg); }
 details p { color: var(--muted); padding-bottom: .95rem; }
 details a { color: var(--blue); font-weight: 700; }
 
-.contact { color: var(--white); background: radial-gradient(ellipse at 84% 7%, #174988, transparent 67%), var(--navy); }
+.contact {
+  --blue-section-fade-height: clamp(7rem, 11vw, 10rem);
+  position: relative;
+  margin-top: var(--blue-section-fade-height);
+  color: var(--white);
+  background: radial-gradient(ellipse at 84% 7%, #174988, transparent 67%), var(--navy);
+}
+.contact::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 100%;
+  height: var(--blue-section-fade-height);
+  pointer-events: none;
+  background: linear-gradient(to bottom,
+    transparent 0%,
+    #1a47750d 15%,
+    #17436f3d 36%,
+    #12395f8c 59%,
+    #0e2e51d9 82%,
+    var(--navy) 100%);
+}
 .contact-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, .65fr); align-items: center; }
 .contact-grid p:not(.section-label) { margin-top: 1rem; color: #e4effe; max-width: 55ch; }
 .contact-addresses { padding-left: 1.4rem; border-left: 1px solid #b6d5f86b; }
@@ -188,27 +209,9 @@ details a { color: var(--blue); font-weight: 700; }
 .contact-addresses strong { color: var(--white); }
 .email-link { display: inline-block; margin-top: .75rem; color: #b7ddff; font-size: .935rem; overflow-wrap: anywhere; text-underline-offset: .22em; }
 .site-footer {
-  --footer-fade-height: clamp(7rem, 11vw, 10rem);
-  position: relative;
-  margin-top: var(--footer-fade-height);
   padding-block: 1.65rem 1.2rem;
   background: var(--dark);
   color: var(--white);
-}
-.site-footer::before {
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  bottom: 100%;
-  height: var(--footer-fade-height);
-  pointer-events: none;
-  background: linear-gradient(to bottom,
-    transparent 0%,
-    #1634510f 16%,
-    #12315042 37%,
-    #0d28498f 60%,
-    #091d37db 82%,
-    var(--dark) 100%);
 }
 .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem; }
 .footer-inner nav { display: flex; flex-wrap: wrap; gap: .6rem 1.15rem; }
