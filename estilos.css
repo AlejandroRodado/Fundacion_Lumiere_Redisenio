@@ -188,13 +188,27 @@ details a { color: var(--blue); font-weight: 700; }
 .contact-addresses strong { color: var(--white); }
 .email-link { display: inline-block; margin-top: .75rem; color: #b7ddff; font-size: .935rem; overflow-wrap: anywhere; text-underline-offset: .22em; }
 .site-footer {
-  padding-block: clamp(7rem, 10vw, 9rem) 1.2rem;
-  background: linear-gradient(to bottom, var(--page-silver) 0, #aeb8c4 1.7rem, #617287 4.2rem, #203650 6.7rem, var(--dark) 8.6rem, var(--dark) 100%);
+  --footer-fade-height: clamp(7rem, 11vw, 10rem);
+  position: relative;
+  margin-top: var(--footer-fade-height);
+  padding-block: 1.65rem 1.2rem;
+  background: var(--dark);
   color: var(--white);
 }
-main:has(> .contact:last-child) + .site-footer {
-  padding-top: 1.65rem;
-  background: linear-gradient(to bottom, var(--navy), var(--dark) 5rem);
+.site-footer::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 100%;
+  height: var(--footer-fade-height);
+  pointer-events: none;
+  background: linear-gradient(to bottom,
+    transparent 0%,
+    #1634510f 16%,
+    #12315042 37%,
+    #0d28498f 60%,
+    #091d37db 82%,
+    var(--dark) 100%);
 }
 .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem; }
 .footer-inner nav { display: flex; flex-wrap: wrap; gap: .6rem 1.15rem; }
