@@ -8,8 +8,8 @@
   <meta name="theme-color" content="#07152b">
   <title>Fundación Lumière · Cine, educación y solidaridad</title>
   <link rel="canonical" href="https://www.fundacionlumiere.org/">
-  <link rel="stylesheet" href="estilos.css?v=portada-difuminado-2">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="estilos.css?v=carrusel-portada-1">
+  <script src="script.js?v=intro-historia-1" defer></script>
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64">
   <link rel="icon" href="favicon.png" type="image/png" sizes="96x96">
 </head>
@@ -33,7 +33,24 @@
   </header>
   <main id="contenido" tabindex="-1">
 <section id="home" class="home-hero" aria-labelledby="titulo-portada">
-  <img class="hero-image" src="assets/portada.webp" alt="" width="1536" height="1024" fetchpriority="high">
+  <div class="hero-carousel" data-hero-carousel aria-label="Actividades de la Fundación Lumière">
+    <figure class="hero-slide is-active" data-hero-slide aria-hidden="false">
+      <img src="assets/jornadas.webp" alt="Público infantil durante una jornada de cine" width="762" height="506" fetchpriority="high">
+      <figcaption>Jornadas de Cine en Educación y Valores</figcaption>
+    </figure>
+    <figure class="hero-slide" data-hero-slide aria-hidden="true">
+      <img src="style/images/art/p2.jpg" alt="Actividades de Cinecito con escolares" width="440" height="330" loading="eager" decoding="async">
+      <figcaption>Cinecito con los más pequeños</figcaption>
+    </figure>
+    <figure class="hero-slide" data-hero-slide aria-hidden="true">
+      <img src="style/images/art/slider-bg04.jpg" alt="Exposición itinerante cinematográfica de la Fundación Lumière" width="1170" height="500" loading="lazy" decoding="async">
+      <figcaption>Exposición itinerante cinematográfica</figcaption>
+    </figure>
+    <figure class="hero-slide" data-hero-slide aria-hidden="true">
+      <img src="style/images/galardones.jpg" alt="Galardones entregados por la Fundación Lumière" width="300" height="500" loading="lazy" decoding="async">
+      <figcaption>Galardones Lumière</figcaption>
+    </figure>
+  </div>
   <div class="wrap hero-inner">
     <div class="hero-copy">
       <p class="section-label">Cine, educación y solidaridad</p>
@@ -45,6 +62,13 @@
         <a class="button button-light-outline" href="#donaciones">Donar</a>
       </div>
     </div>
+  </div>
+  <p class="hero-carousel-caption" data-hero-caption aria-hidden="true">Jornadas de Cine en Educación y Valores</p>
+  <div class="hero-carousel-nav" data-hero-nav aria-label="Seleccionar imagen del carrusel">
+    <button class="is-active" type="button" data-hero-dot="0" aria-label="Mostrar Jornadas de Cine" aria-current="true"></button>
+    <button type="button" data-hero-dot="1" aria-label="Mostrar actividades con Cinecito"></button>
+    <button type="button" data-hero-dot="2" aria-label="Mostrar exposición cinematográfica"></button>
+    <button type="button" data-hero-dot="3" aria-label="Mostrar Galardones Lumière"></button>
   </div>
 </section>
 

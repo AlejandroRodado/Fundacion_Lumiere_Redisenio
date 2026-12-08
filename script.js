@@ -63,6 +63,62 @@ openLinkedDetails();
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+const heroCarousel = document.querySelector('[data-hero-carousel]');
+
+if (heroCarousel) {
+  const hero = heroCarousel.closest('.home-hero');
+  const slides = [...heroCarousel.querySelectorAll('[data-hero-slide]')];
+  const dots = [...hero.querySelectorAll('[data-hero-dot]')];
+  const caption = hero.querySelector('[data-hero-caption]');
+  let activeSlide = 0;
+  let carouselTimer;
+  let touchStartX = 0;
+
+  const showSlide = (nextIndex, restart = true) => {
+    activeSlide = (nextIndex + slides.length) % slides.length;
+    slides.forEach((slide, index) => {
+      const selected = index === activeSlide;
+      slide.classList.toggle('is-active', selected);
+      slide.setAttribute('aria-hidden', String(!selected));
+    });
+    dots.forEach((dot, index) => {
+      const selected = index === activeSlide;
+      dot.classList.toggle('is-active', selected);
+      if (selected) dot.setAttribute('aria-current', 'true');
+      else dot.removeAttribute('aria-current');
+    });
+    caption.textContent = slides[activeSlide].querySelector('figcaption').textContent;
+    if (restart) startCarousel();
+  };
+
+  const stopCarousel = () => window.clearInterval(carouselTimer);
+  const startCarousel = () => {
+    stopCarousel();
+    if (!reducedMotion.matches) {
+      carouselTimer = window.setInterval(() => showSlide(activeSlide + 1, false), 4800);
+    }
+  };
+
+  dots.forEach((dot) => dot.addEventListener('click', () => showSlide(Number(dot.dataset.heroDot))));
+  hero.addEventListener('mouseenter', stopCarousel);
+  hero.addEventListener('mouseleave', startCarousel);
+  hero.addEventListener('focusin', stopCarousel);
+  hero.addEventListener('focusout', (event) => {
+    if (!hero.contains(event.relatedTarget)) startCarousel();
+  });
+  hero.addEventListener('touchstart', (event) => {
+    touchStartX = event.changedTouches[0].clientX;
+    stopCarousel();
+  }, { passive: true });
+  hero.addEventListener('touchend', (event) => {
+    const distance = event.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(distance) > 45) showSlide(activeSlide + (distance < 0 ? 1 : -1));
+    else startCarousel();
+  }, { passive: true });
+  reducedMotion.addEventListener('change', startCarousel);
+  startCarousel();
+}
+
 if ('IntersectionObserver' in window && !reducedMotion.matches) {
   const entranceObserver = new IntersectionObserver((entries) => {
     for (const entry of entries) {
@@ -78,6 +134,63 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
 
 const productionHost = location.origin === 'https://www.fundacionlumiere.org' ||
   location.origin === 'https://fundacionlumiere.org';
+
+/* Vídeo de entrada a la historia de la Fundación */
+const historyLinks = document.querySelectorAll('a[href$="historia.html"]');
+
+if (historyLinks.length && !location.pathname.endsWith('/historia.html')) {
+  const historyTransition = document.createElement('div');
+  historyTransition.className = 'history-transition';
+  historyTransition.hidden = true;
+  historyTransition.setAttribute('role', 'dialog');
+  historyTransition.setAttribute('aria-label', 'Introducción a la historia de Fundación Lumière');
+  historyTransition.innerHTML = `
+    <video preload="auto" playsinline aria-hidden="true">
+      <source src="assets/fundacion-lumiere-intro.mp4" type="video/mp4">
+    </video>
+    <button class="history-transition-skip" type="button">Saltar introducción</button>`;
+  document.body.append(historyTransition);
+
+  const historyVideo = historyTransition.querySelector('video');
+  const skipHistoryIntro = historyTransition.querySelector('button');
+  let historyDestination = 'historia.html';
+  let historyFallback;
+
+  const enterHistory = () => {
+    window.clearTimeout(historyFallback);
+    location.href = historyDestination;
+  };
+
+  historyVideo.addEventListener('ended', enterHistory);
+  historyVideo.addEventListener('error', enterHistory);
+  skipHistoryIntro.addEventListener('click', enterHistory);
+
+  historyLinks.forEach((link) => {
+    link.addEventListener('click', async (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target === '_blank') return;
+      if (reducedMotion.matches) return;
+
+      event.preventDefault();
+      historyDestination = link.href;
+      document.documentElement.classList.add('history-transition-running');
+      historyTransition.hidden = false;
+      historyVideo.currentTime = 0;
+      historyVideo.muted = false;
+      historyVideo.volume = .42;
+      requestAnimationFrame(() => historyTransition.classList.add('is-visible'));
+      skipHistoryIntro.focus({ preventScroll: true });
+      historyFallback = window.setTimeout(enterHistory, 6500);
+
+      try {
+        await historyVideo.play();
+      } catch {
+        historyVideo.muted = true;
+        try { await historyVideo.play(); }
+        catch { enterHistory(); }
+      }
+    });
+  });
+}
 
 for (const form of document.querySelectorAll('[data-contact-form]')) {
   const previewNote = form.querySelector('[data-form-preview]');
