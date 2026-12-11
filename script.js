@@ -214,6 +214,77 @@ if (heroCarousel) {
   startCarousel();
 }
 
+const counters = document.querySelectorAll('[data-count]');
+if (counters.length) {
+  const formatCounter = (element, value) => element.hasAttribute('data-plain') ? String(value) : new Intl.NumberFormat('es-ES').format(value);
+  const runCounter = (element) => {
+    if (element.dataset.counted === 'true') return;
+    element.dataset.counted = 'true';
+    const target = Number(element.dataset.count);
+    if (reducedMotion.matches) { element.textContent = formatCounter(element, target); return; }
+    const start = performance.now();
+    const duration = 1350;
+    const tick = (now) => {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      element.textContent = formatCounter(element, Math.round(target * eased));
+      if (progress < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  if ('IntersectionObserver' in window) {
+    const counterObserver = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      runCounter(entry.target);
+      counterObserver.unobserve(entry.target);
+    }), { threshold: .55 });
+    counters.forEach((counter) => counterObserver.observe(counter));
+    window.addEventListener('scroll', () => counters.forEach((counter) => {
+      if (counter.dataset.counted === 'true') return;
+      if (counter.getBoundingClientRect().bottom < innerHeight * .15) runCounter(counter);
+    }), { passive: true });
+  } else counters.forEach(runCounter);
+}
+
+const galleryDialog = document.querySelector('[data-gallery-dialog]');
+if (galleryDialog) {
+  const galleryImage = galleryDialog.querySelector('img');
+  const galleryCaption = galleryDialog.querySelector('[data-gallery-caption]');
+  document.querySelectorAll('[data-gallery-open]').forEach((button) => button.addEventListener('click', () => {
+    galleryImage.src = button.dataset.galleryOpen;
+    galleryImage.alt = button.dataset.galleryAlt;
+    galleryCaption.textContent = button.dataset.galleryAlt;
+    galleryDialog.showModal();
+  }));
+  galleryDialog.querySelector('[data-gallery-close]').addEventListener('click', () => galleryDialog.close());
+  galleryDialog.addEventListener('click', (event) => { if (event.target === galleryDialog) galleryDialog.close(); });
+}
+
+const mapCopy = document.querySelector('[data-map-copy]');
+document.querySelectorAll('.map-pin').forEach((pin) => pin.addEventListener('click', () => {
+  document.querySelectorAll('.map-pin').forEach((item) => item.classList.toggle('is-active', item === pin));
+  if (mapCopy) {
+    mapCopy.querySelector('strong').textContent = pin.dataset.mapTitle;
+    mapCopy.querySelector('span').textContent = pin.dataset.mapText;
+  }
+}));
+
+const cinecitoGuide = document.querySelector('[data-cinecito-guide]');
+if (cinecitoGuide) {
+  const trigger = cinecitoGuide.querySelector('.cinecito-guide-trigger');
+  const guideMenu = cinecitoGuide.querySelector('.cinecito-guide-menu');
+  trigger.addEventListener('click', () => {
+    const open = trigger.getAttribute('aria-expanded') === 'true';
+    trigger.setAttribute('aria-expanded', String(!open));
+    guideMenu.hidden = open;
+  });
+  document.addEventListener('click', (event) => {
+    if (cinecitoGuide.contains(event.target)) return;
+    trigger.setAttribute('aria-expanded', 'false');
+    guideMenu.hidden = true;
+  });
+}
+
 if ('IntersectionObserver' in window && !reducedMotion.matches) {
   const entranceObserver = new IntersectionObserver((entries) => {
     for (const entry of entries) {
@@ -223,12 +294,12 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
     }
   }, { threshold: .12 });
 
-  const elements = document.querySelectorAll('.project-card, .story-photo, .steps > li, .timeline > li, .values-manifesto-grid article, .impact-grid article, .olive-highlights article, .olive-person, .olive-agreement-grid article, .olive-cause-groups article, .founder-grid figure');
+  const elements = document.querySelectorAll('.project-card, .story-photo, .steps > li, .timeline > li, .values-manifesto-grid article, .impact-grid article, .olive-highlights article, .olive-person, .olive-agreement-grid article, .olive-cause-groups article, .founder-grid figure, .archive-shot, .activity-map, .tv-poster');
   elements.forEach((element) => entranceObserver.observe(element));
 }
 
 if (!reducedMotion.matches && window.matchMedia('(pointer: fine)').matches) {
-  const glowSurfaces = document.querySelectorAll('.values-manifesto-grid article, .impact-grid article, .olive-highlights article, .olive-person, .olive-agreement-grid article, .olive-cause-groups article');
+  const glowSurfaces = document.querySelectorAll('.values-manifesto-grid article, .impact-grid article, .olive-highlights article, .olive-person, .olive-agreement-grid article, .olive-cause-groups article, .archive-shot, .activity-map');
   glowSurfaces.forEach((surface) => {
     surface.classList.add('pointer-glow');
     surface.addEventListener('pointermove', (event) => {

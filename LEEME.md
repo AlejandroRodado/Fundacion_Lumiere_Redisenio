@@ -13,6 +13,9 @@ La página `historia.html` incorpora una cronología interactiva de nueve etapas
 - La fotografía de Antonio Mayoralas se adapta al ancho disponible sin provocar desbordamientos.
 - Botones y tarjetas incorporan movimiento magnético, iluminación según la posición del puntero, elevación y entradas suaves al hacer scroll.
 - Los efectos se reducen automáticamente cuando el dispositivo tiene activada la preferencia de accesibilidad «reducir movimiento».
+- Se han retirado del paquete los carteles, recreaciones y logotipos generados; las páginas utilizan únicamente fotografías reales, documentos de archivo y el logotipo original.
+- La portada incorpora cifras animadas, una galería ampliable, un mapa interactivo, un acceso directo a Olivo Solidario y una guía desplegable de Cinecito.
+- La cronología incluye una transición cinematográfica y la página de historia enlaza con el archivo audiovisual real de Lumière Televisión.
 
 ## Publicar conservando www.fundacionlumiere.org
 
