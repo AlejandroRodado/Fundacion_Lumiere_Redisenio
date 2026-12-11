@@ -100,7 +100,6 @@ if (heroCarousel) {
   const slides = [...heroCarousel.querySelectorAll('[data-hero-slide]')];
   const dots = [...hero.querySelectorAll('[data-hero-dot]')];
   const caption = hero.querySelector('[data-hero-caption]');
-  const heroWord = hero.querySelector('[data-hero-word]');
   let activeSlide = 0;
   let carouselTimer;
   let touchStartX = 0;
@@ -119,12 +118,6 @@ if (heroCarousel) {
       else dot.removeAttribute('aria-current');
     });
     caption.textContent = slides[activeSlide].querySelector('figcaption').textContent;
-    if (heroWord) {
-      heroWord.classList.remove('is-changing');
-      void heroWord.offsetWidth;
-      heroWord.textContent = slides[activeSlide].dataset.heroWord;
-      heroWord.classList.add('is-changing');
-    }
     if (restart) startCarousel();
   };
 
