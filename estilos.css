@@ -651,3 +651,12 @@ details a { color: var(--blue); font-weight: 700; }
   .history-panel.is-active { animation: none; }
 }
 
+
+.olive-people, .olive-ngos { border-bottom: 1px solid var(--line); }
+.olive-people-list, .olive-ngo-list { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: .8rem; }
+.olive-people-list { grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); }
+.olive-people-list li { display: grid; gap: .25rem; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.olive-people-list strong { font-size: 1.05rem; }
+.olive-people-list span { color: var(--muted); font-size: .9rem; }
+.olive-ngo-list { grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); margin-bottom: 1.5rem; }
+.olive-ngo-list li { padding: .7rem .9rem; border: 1px solid #e6eef7; border-radius: 8px; background: white; font-weight: 600; font-size: .92rem; }

@@ -22,6 +22,7 @@ La web ya puede enseñar el nuevo enfoque visual, pero estos datos deben llegar 
 - Qué relación tuvo cada persona con la Fundación: premio, colaboración, asistencia o apoyo.
 - Fotografías autorizadas y pies de foto correctos.
 - Logos actualizados de entidades colaboradoras y permiso para mostrarlos.
+- El Aceite de la Vida: confirmar la relación exacta de cada personalidad (olivo, galardón o botella) y la lista vigente de ONG, tomadas de olivosolidario.org.
 
 ## Proyectos y actividades
 
@@ -32,7 +33,6 @@ Hay que confirmar especialmente:
 - Jornadas de Cine en Educación y Valores.
 - El Aceite de la Vida.
 - Festivales y reconocimientos.
-- Club Solidario.
 - Iniciativas que ya no continúan y deben pasar al archivo histórico.
 
 ## Contacto y gestión técnica
