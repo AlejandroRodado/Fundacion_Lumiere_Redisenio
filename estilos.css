@@ -607,3 +607,38 @@ details a { color: var(--blue); font-weight: 700; }
   .history-panels, .history-panel { min-height: 0; }
 }
 
+
+@media (min-width: 769px) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #9fb3c9 #07152b;
+  }
+
+  body::-webkit-scrollbar {
+    width: 12px;
+  }
+
+  body::-webkit-scrollbar-track {
+    background: #07152b;
+  }
+
+  body::-webkit-scrollbar-thumb {
+    border: 3px solid #07152b;
+    border-radius: 999px;
+    background: linear-gradient(
+      180deg,
+      #edf4fb,
+      #9fb3c9 45%,
+      #4f80b8
+    );
+  }
+
+  body::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(
+      180deg,
+      #ffffff,
+      #c8d6e5 45%,
+      #72a8e1
+    );
+  }
+}
