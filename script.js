@@ -278,6 +278,17 @@ if (cinecitoGuide) {
     trigger.setAttribute('aria-expanded', String(!open));
     guideMenu.hidden = open;
   });
+  guideMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click', (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
+    event.preventDefault();
+    guideMenu.querySelectorAll('a').forEach((item) => {
+      const selected = item === link;
+      item.classList.toggle('is-selected', selected);
+      if (selected) item.setAttribute('aria-current', 'true');
+      else item.removeAttribute('aria-current');
+    });
+    window.setTimeout(() => { location.href = link.href; }, reducedMotion.matches ? 0 : 260);
+  }));
   document.addEventListener('click', (event) => {
     if (cinecitoGuide.contains(event.target)) return;
     trigger.setAttribute('aria-expanded', 'false');

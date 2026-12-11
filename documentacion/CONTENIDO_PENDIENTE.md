@@ -32,7 +32,6 @@ Hay que confirmar especialmente:
 - Jornadas de Cine en Educación y Valores.
 - El Aceite de la Vida.
 - Festivales y reconocimientos.
-- Club Solidario.
 - Iniciativas que ya no continúan y deben pasar al archivo histórico.
 
 ## Contacto y gestión técnica
