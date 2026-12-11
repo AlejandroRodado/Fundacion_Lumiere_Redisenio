@@ -53,6 +53,41 @@ if (filters) {
   });
 }
 
+const oliveTabs = [...document.querySelectorAll('[data-olive-tab]')];
+const olivePanels = [...document.querySelectorAll('[data-olive-panel]')];
+
+if (oliveTabs.length && olivePanels.length) {
+  const selectOlivePanel = (selectedTab, moveFocus = false) => {
+    const selectedPanel = selectedTab.dataset.oliveTab;
+    oliveTabs.forEach((tab) => {
+      const selected = tab === selectedTab;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+    });
+    olivePanels.forEach((panel) => {
+      const selected = panel.dataset.olivePanel === selectedPanel;
+      panel.hidden = !selected;
+      panel.classList.toggle('is-active', selected);
+    });
+    if (moveFocus) selectedTab.focus();
+  };
+
+  oliveTabs.forEach((tab) => {
+    tab.addEventListener('click', () => selectOlivePanel(tab));
+    tab.addEventListener('keydown', (event) => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      const activeIndex = oliveTabs.indexOf(tab);
+      let nextIndex = activeIndex;
+      if (event.key === 'ArrowRight') nextIndex = (activeIndex + 1) % oliveTabs.length;
+      if (event.key === 'ArrowLeft') nextIndex = (activeIndex - 1 + oliveTabs.length) % oliveTabs.length;
+      if (event.key === 'Home') nextIndex = 0;
+      if (event.key === 'End') nextIndex = oliveTabs.length - 1;
+      selectOlivePanel(oliveTabs[nextIndex], true);
+    });
+  });
+}
+
 function openLinkedDetails() {
   const target = document.getElementById(location.hash.slice(1));
   if (target instanceof HTMLDetailsElement) target.open = true;
@@ -78,10 +113,11 @@ if (historyTabs.length && historyPanels.length) {
   const selectHistoryMoment = (selectedTab, moveFocus = false, scrollTab = true) => {
     const moment = selectedTab.dataset.historyTab;
     const activeIndex = historyTabs.indexOf(selectedTab);
-    historyTabs.forEach((tab) => {
+    historyTabs.forEach((tab, index) => {
       const selected = tab === selectedTab;
       tab.setAttribute('aria-selected', String(selected));
       tab.tabIndex = selected ? 0 : -1;
+      tab.classList.toggle('is-past', index < activeIndex);
     });
     historyPanels.forEach((panel) => {
       const selected = panel.dataset.historyPanel === moment;
@@ -187,7 +223,35 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
     }
   }, { threshold: .12 });
 
-  const elements = document.querySelectorAll('.project-card, .story-photo, .steps > li, .timeline > li');
+  const elements = document.querySelectorAll('.project-card, .story-photo, .steps > li, .timeline > li, .values-manifesto-grid article, .impact-grid article, .olive-highlights article, .olive-person, .olive-agreement-grid article, .olive-cause-groups article, .founder-grid figure');
   elements.forEach((element) => entranceObserver.observe(element));
+}
+
+if (!reducedMotion.matches && window.matchMedia('(pointer: fine)').matches) {
+  const glowSurfaces = document.querySelectorAll('.values-manifesto-grid article, .impact-grid article, .olive-highlights article, .olive-person, .olive-agreement-grid article, .olive-cause-groups article');
+  glowSurfaces.forEach((surface) => {
+    surface.classList.add('pointer-glow');
+    surface.addEventListener('pointermove', (event) => {
+      const bounds = surface.getBoundingClientRect();
+      surface.style.setProperty('--glow-x', `${event.clientX - bounds.left}px`);
+      surface.style.setProperty('--glow-y', `${event.clientY - bounds.top}px`);
+    });
+  });
+
+  const magneticActions = document.querySelectorAll('.button, .history-control, .filter-buttons button, .olive-tabs button');
+  magneticActions.forEach((action) => {
+    action.classList.add('magnetic-action');
+    action.addEventListener('pointermove', (event) => {
+      const bounds = action.getBoundingClientRect();
+      const x = (event.clientX - bounds.left - bounds.width / 2) * .09;
+      const y = (event.clientY - bounds.top - bounds.height / 2) * .12;
+      action.style.setProperty('--magnet-x', `${x.toFixed(2)}px`);
+      action.style.setProperty('--magnet-y', `${y.toFixed(2)}px`);
+    });
+    action.addEventListener('pointerleave', () => {
+      action.style.removeProperty('--magnet-x');
+      action.style.removeProperty('--magnet-y');
+    });
+  });
 }
 

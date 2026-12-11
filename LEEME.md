@@ -6,6 +6,14 @@ Descomprime la carpeta y abre `index.html`. La web usa HTML, CSS y JavaScript e 
 
 La página `historia.html` incorpora una cronología interactiva de nueve etapas, construida a partir del relato de Antonio Mayoralas para la exposición de La Solana de 2026. Puede recorrerse pulsando las fechas, con los botones anterior/siguiente o con las flechas del teclado.
 
+## Novedades de esta versión
+
+- Tres fotografías reales de Cinecito sustituyen recursos gráficos anteriores en la portada y en la historia.
+- La línea cronológica dispone de más espacio superior, progreso animado, etapas superadas diferenciadas y pulsación en la fecha activa.
+- La fotografía de Antonio Mayoralas se adapta al ancho disponible sin provocar desbordamientos.
+- Botones y tarjetas incorporan movimiento magnético, iluminación según la posición del puntero, elevación y entradas suaves al hacer scroll.
+- Los efectos se reducen automáticamente cuando el dispositivo tiene activada la preferencia de accesibilidad «reducir movimiento».
+
 ## Publicar conservando www.fundacionlumiere.org
 
 Haz una copia del alojamiento actual y publica primero en un entorno de prueba. Si cambias de alojamiento, comprueba los registros DNS de la web y del correo, el certificado HTTPS y el encaminamiento existente.
