@@ -61,6 +61,36 @@ function openLinkedDetails() {
 window.addEventListener('hashchange', openLinkedDetails);
 openLinkedDetails();
 
+const historyTabs = [...document.querySelectorAll('[data-history-tab]')];
+const historyPanels = [...document.querySelectorAll('[data-history-panel]')];
+
+if (historyTabs.length && historyPanels.length) {
+  const selectHistoryMoment = (selectedTab) => {
+    const moment = selectedTab.dataset.historyTab;
+    historyTabs.forEach((tab) => tab.setAttribute('aria-selected', String(tab === selectedTab)));
+    historyPanels.forEach((panel) => {
+      const selected = panel.dataset.historyPanel === moment;
+      panel.hidden = !selected;
+      panel.classList.toggle('is-active', selected);
+    });
+  };
+
+  historyTabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => selectHistoryMoment(tab));
+    tab.addEventListener('keydown', (event) => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      let nextIndex = index;
+      if (event.key === 'ArrowRight') nextIndex = (index + 1) % historyTabs.length;
+      if (event.key === 'ArrowLeft') nextIndex = (index - 1 + historyTabs.length) % historyTabs.length;
+      if (event.key === 'Home') nextIndex = 0;
+      if (event.key === 'End') nextIndex = historyTabs.length - 1;
+      historyTabs[nextIndex].focus();
+      selectHistoryMoment(historyTabs[nextIndex]);
+    });
+  });
+}
+
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const heroCarousel = document.querySelector('[data-hero-carousel]');
