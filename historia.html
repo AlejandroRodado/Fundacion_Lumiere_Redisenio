@@ -8,8 +8,8 @@
   <meta name="theme-color" content="#07152b">
   <title>Historia | Fundación Lumière</title>
   <link rel="canonical" href="https://www.fundacionlumiere.org/historia.html">
-  <link rel="stylesheet" href="estilos.css?v=valores-portada-6">
-  <script src="script.js?v=valores-portada-6" defer></script>
+  <link rel="stylesheet" href="estilos.css?v=historia-cronologica-7">
+  <script src="script.js?v=historia-cronologica-7" defer></script>
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64">
   <link rel="icon" href="favicon.png" type="image/png" sizes="96x96">
 </head>
@@ -55,21 +55,64 @@
 <section class="section history-journey" aria-labelledby="titulo-cronologia">
   <div class="wrap">
     <p class="section-label">Historia interactiva</p>
-    <h2 id="titulo-cronologia">De Cinecito a una Fundación de ámbito estatal</h2>
-    <p class="program-lead">Selecciona una fecha para recorrer los momentos que han definido a la Fundación Lumière.</p>
-    <div class="history-tabs" role="tablist" aria-label="Cronología de Fundación Lumière">
-      <button type="button" role="tab" aria-selected="true" data-history-tab="1993">1993</button>
-      <button type="button" role="tab" aria-selected="false" data-history-tab="2000">2000</button>
-      <button type="button" role="tab" aria-selected="false" data-history-tab="2002">2002</button>
-      <button type="button" role="tab" aria-selected="false" data-history-tab="2010">2010</button>
-      <button type="button" role="tab" aria-selected="false" data-history-tab="hoy">Hoy</button>
+    <h2 id="titulo-cronologia">Una vida dedicada al cine</h2>
+    <p class="program-lead">Recorre la historia de Antonio Mayoralas, Cinecito y la Fundación Lumière. Selecciona cada fecha para descubrir sus imágenes, anécdotas y logros.</p>
+    <div class="history-track" aria-label="Cronología de Fundación Lumière">
+      <div class="history-progress" aria-hidden="true"><span data-history-progress></span></div>
+      <div class="history-tabs" role="tablist" aria-label="Etapas de la historia">
+        <button id="history-tab-1951" type="button" role="tab" aria-selected="true" aria-controls="history-panel-1951" tabindex="0" data-history-tab="1951"><span>1951</span><small>Las raíces</small></button>
+        <button id="history-tab-1993" type="button" role="tab" aria-selected="false" aria-controls="history-panel-1993" tabindex="-1" data-history-tab="1993"><span>1993</span><small>Nace Cinecito</small></button>
+        <button id="history-tab-1994" type="button" role="tab" aria-selected="false" aria-controls="history-panel-1994" tabindex="-1" data-history-tab="1994"><span>1994</span><small>Salto nacional</small></button>
+        <button id="history-tab-1995" type="button" role="tab" aria-selected="false" aria-controls="history-panel-1995" tabindex="-1" data-history-tab="1995"><span>1995</span><small>Carmen Sevilla</small></button>
+        <button id="history-tab-2000" type="button" role="tab" aria-selected="false" aria-controls="history-panel-2000" tabindex="-1" data-history-tab="2000"><span>2000</span><small>La Fundación</small></button>
+        <button id="history-tab-2003" type="button" role="tab" aria-selected="false" aria-controls="history-panel-2003" tabindex="-1" data-history-tab="2003"><span>2003</span><small>Un nuevo rumbo</small></button>
+        <button id="history-tab-2005" type="button" role="tab" aria-selected="false" aria-controls="history-panel-2005" tabindex="-1" data-history-tab="2005"><span>2005</span><small>Cine y valores</small></button>
+        <button id="history-tab-2010" type="button" role="tab" aria-selected="false" aria-controls="history-panel-2010" tabindex="-1" data-history-tab="2010"><span>2010</span><small>Memoria</small></button>
+        <button id="history-tab-2026" type="button" role="tab" aria-selected="false" aria-controls="history-panel-2026" tabindex="-1" data-history-tab="2026"><span>2026</span><small>El legado vuelve</small></button>
+      </div>
     </div>
     <div class="history-panels">
-      <article class="history-panel is-active" role="tabpanel" data-history-panel="1993"><img src="style/images/Cinecito-206x300.jpg" alt="Cinecito, mascota del cine" width="406" height="704"><div><span>1993</span><h3>Nace Cinecito</h3><p>La mascota se crea con motivo del centenario del cine y comienza una intensa labor de promoción cinematográfica.</p></div></article>
-      <article class="history-panel" role="tabpanel" data-history-panel="2000" hidden><img src="assets/antonio-mayoralas-archivo.webp" alt="Antonio Mayoralas durante una actividad cinematográfica" width="558" height="456"><div><span>2000</span><h3>Una idea se convierte en proyecto cultural</h3><p>La Asociación Cultural Lumière reúne patrimonio cinematográfico y sitúa la defensa de la cultura en el centro de su actividad.</p></div></article>
-      <article class="history-panel" role="tabpanel" data-history-panel="2002" hidden><img src="assets/logo-fundacion-2026.webp" alt="Logotipo de Fundación Lumière" width="2048" height="682"><div><span>2002</span><h3>La estructura de la Fundación</h3><p>El proyecto consolida su forma fundacional para proteger su patrimonio y desarrollar iniciativas educativas y sociales.</p></div></article>
-      <article class="history-panel" role="tabpanel" data-history-panel="2010" hidden><img src="assets/hero-educa.webp" alt="Actividades educativas con escolares y Cinecito" width="1600" height="980"><div><span>2010</span><h3>Cinecito entra en las aulas</h3><p>La actividad de la mascota se centra en los programas pedagógicos y culturales dirigidos a escolares de toda España.</p></div></article>
-      <article class="history-panel" role="tabpanel" data-history-panel="hoy" hidden><img src="assets/hero-solidariza.webp" alt="Cinecito frente a un auditorio de escolares" width="1600" height="980"><div><span>Presente</span><h3>Cine, valores y solidaridad</h3><p>Jornadas educativas, festivales, galardones y programas solidarios mantienen viva una misma convicción: el cine puede ayudar a transformar la sociedad.</p></div></article>
+      <article id="history-panel-1951" class="history-panel is-active" role="tabpanel" aria-labelledby="history-tab-1951" data-history-panel="1951">
+        <figure><img src="assets/antonio-mayoralas-actual.webp" alt="Retrato de Antonio Mayoralas, fundador y presidente de Fundación Lumière" width="990" height="560"></figure>
+        <div class="history-panel-copy"><span class="history-date">6 de junio de 1951</span><h3>Las raíces están en La Solana</h3><p>Antonio Mayoralas nace en La Solana. De niño acudía al cine y descubrió en su cabina de proyección que las películas también podían educar, emocionar y transmitir valores.</p><blockquote>«Algún día le devolvería al cine lo que el cine me había dado».</blockquote><ul class="history-facts"><li>La Solana</li><li>Infancia entre carteleras</li><li>Una promesa al cine</li></ul></div>
+      </article>
+      <article id="history-panel-1993" class="history-panel" role="tabpanel" aria-labelledby="history-tab-1993" data-history-panel="1993" hidden>
+        <figure><img src="style/images/Cinecito-206x300.jpg" alt="Cinecito, la mascota creada para acercar al público a las salas" width="406" height="704"></figure>
+        <div class="history-panel-copy"><span class="history-date">1993</span><h3>Nace Cinecito</h3><p>En plena crisis de asistencia a las salas, Antonio crea en una cabina de proyección de La Solana una mascota capaz de invitar a grandes y pequeños a volver al cine.</p><p>Cruz Delgado da vida al personaje animado y nace su canción: <em>Vente al cine ya</em>.</p><ul class="history-facts"><li>Creado en La Solana</li><li>Dibujo de Cruz Delgado</li><li>«Vente al cine ya»</li></ul></div>
+      </article>
+      <article id="history-panel-1994" class="history-panel" role="tabpanel" aria-labelledby="history-tab-1994" data-history-panel="1994" hidden>
+        <figure><img src="assets/actividades-reales.webp" alt="Collage de actividades cinematográficas y educativas de Fundación Lumière" width="952" height="1652"></figure>
+        <div class="history-panel-copy"><span class="history-date">Desde 1994</span><h3>Cinecito recorre España y el mundo</h3><p>La Federación de Empresarios de Cine de España adopta a Cinecito como mascota de la exhibición. Comienza una etapa de inauguraciones, desfiles, conciertos, estadios y festivales en España, Francia, Italia, Chile y Argentina.</p><p>Según el relato de Antonio Mayoralas, la promoción distribuyó más de 250 millones de elementos y llevó a más de 25 millones de personas a las salas.</p><ul class="history-facts"><li>Más de 25 millones de espectadores</li><li>Dos discos de platino</li><li>Festivales internacionales</li><li>Sophia Loren y Paul Hogan</li></ul></div>
+      </article>
+      <article id="history-panel-1995" class="history-panel" role="tabpanel" aria-labelledby="history-tab-1995" data-history-panel="1995" hidden>
+        <figure><img src="assets/antonio-mayoralas-archivo.webp" alt="Antonio Mayoralas durante una actividad cinematográfica de la Fundación" width="558" height="456"></figure>
+        <div class="history-panel-copy"><span class="history-date">1995</span><h3>Carmen Sevilla, madrina de Cinecito</h3><p>Carmen Sevilla acepta ser la madrina del proyecto. Junto a Cinecito recorre ciudades y pueblos, es recibida por sus alcaldes y comparte con miles de niños la alegría de ir al cine.</p><p>La llamada «cabalgata del cine» viajaba con vehículos históricos y un grupo musical propio para convertir cada visita en una celebración.</p><ul class="history-facts"><li>Madrina del proyecto</li><li>Cabalgata del cine</li><li>Actividades con familias</li></ul></div>
+      </article>
+      <article id="history-panel-2000" class="history-panel" role="tabpanel" aria-labelledby="history-tab-2000" data-history-panel="2000" hidden>
+        <figure><img src="assets/logo-fundacion-2026.webp" alt="Logotipo de Fundación Lumière" width="2048" height="682"></figure>
+        <div class="history-panel-copy"><span class="history-date">27 de octubre de 2000</span><h3>La cultura se convierte en Fundación</h3><p>La Fundación Lumière consolida una estructura sin ánimo de lucro para proteger el patrimonio de Cinecito, reconocer a los profesionales del sector y desarrollar proyectos cinematográficos, educativos y sociales.</p><p>La Medalla Lumière y el Cinecito de Porcelana de Buen Retiro se convierten en dos de sus reconocimientos más singulares.</p><ul class="history-facts"><li>Entidad sin ánimo de lucro</li><li>Patrimonio cinematográfico</li><li>Medalla Lumière</li></ul></div>
+      </article>
+      <article id="history-panel-2003" class="history-panel" role="tabpanel" aria-labelledby="history-tab-2003" data-history-panel="2003" hidden>
+        <figure><img src="assets/medalla-lumiere.webp" alt="Medalla Lumière con los perfiles de Auguste y Louis Lumière" width="511" height="495"></figure>
+        <div class="history-panel-copy"><span class="history-date">2003</span><h3>Una crisis cambia el rumbo</h3><p>Una estafa y el posterior embargo arruinan al Consorcio Europeo de Cinematografía. Cinecito logra salvarse porque ya formaba parte del patrimonio de la Fundación Lumière.</p><p>Para Antonio Mayoralas, aquel golpe fue también una revelación: el futuro debía estar en la cultura, la educación y la solidaridad.</p><ul class="history-facts"><li>Cinecito queda protegido</li><li>Fin de la etapa mercantil</li><li>Comienza una nueva misión</li></ul></div>
+      </article>
+      <article id="history-panel-2005" class="history-panel" role="tabpanel" aria-labelledby="history-tab-2005" data-history-panel="2005" hidden>
+        <figure><img src="assets/jornadas-reales.webp" alt="Escolares participando en unas Jornadas de Cine en Educación y Valores" width="800" height="500"></figure>
+        <div class="history-panel-copy"><span class="history-date">Desde 2005</span><h3>El cine empieza a educar en valores</h3><p>La Fundación utiliza las películas para trabajar la convivencia, la igualdad, la solidaridad y el pensamiento crítico con niños y jóvenes.</p><p>Ese mismo año impulsa el Festival de Cine Europeo Vinos de Castilla-La Mancha en La Solana, que dirige durante siete años.</p><ul class="history-facts"><li>Más de 120.000 niños al año*</li><li>Educación audiovisual</li><li>Festival durante siete años</li><li>Becas a nuevos realizadores</li></ul><small class="history-note">* Cifra compartida por Antonio Mayoralas en su relato de 2026.</small></div>
+      </article>
+      <article id="history-panel-2010" class="history-panel" role="tabpanel" aria-labelledby="history-tab-2010" data-history-panel="2010" hidden>
+        <figure><img src="assets/hero-educa.webp" alt="Cinecito compartiendo una actividad educativa con escolares" width="1600" height="980"></figure>
+        <div class="history-panel-copy"><span class="history-date">2010</span><h3>La memoria del cine se comparte</h3><p>La Fundación presenta en el Palacio de Don Diego la exposición dedicada al vino y el cine. El archivo sigue creciendo con carteles, fotografías de rodaje, galardones, diplomas, libros y películas.</p><p>También participa en festivales y apoya a directores y realizadores que están comenzando.</p><ul class="history-facts"><li>Exposición de vino y cine</li><li>Fotografía detrás de cámara</li><li>Premios y documentos históricos</li></ul></div>
+      </article>
+      <article id="history-panel-2026" class="history-panel" role="tabpanel" aria-labelledby="history-tab-2026" data-history-panel="2026" hidden>
+        <figure><img src="assets/cartel-fundacion-2026.webp" alt="Imagen institucional de Fundación Lumière y Cinecito en 2026" width="1672" height="941"></figure>
+        <div class="history-panel-copy"><span class="history-date">2026 · El legado continúa</span><h3>La Fundación regresa a La Solana</h3><p>El legado reunido durante décadas comienza una nueva etapa en el lugar donde nació la historia. La colección incorpora más de 1.500 libros y películas, premios, fotografías y documentos cinematográficos.</p><p>La antigua televisión local La Galana renace como Lumière Televisión para conservar la memoria audiovisual y contar nuevas historias desde La Solana.</p><ul class="history-facts"><li>Más de 1.500 obras</li><li>Legado para La Solana</li><li>Nace Lumière Televisión</li><li>Una historia abierta al futuro</li></ul></div>
+      </article>
+    </div>
+    <div class="history-controls" aria-label="Controles de la cronología">
+      <button type="button" class="history-control" data-history-previous>Etapa anterior</button>
+      <p aria-live="polite"><span data-history-current>1</span> de <span data-history-total>9</span></p>
+      <button type="button" class="history-control" data-history-next>Siguiente etapa</button>
     </div>
   </div>
 </section>

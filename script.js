@@ -61,37 +61,68 @@ function openLinkedDetails() {
 window.addEventListener('hashchange', openLinkedDetails);
 openLinkedDetails();
 
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
 const historyTabs = [...document.querySelectorAll('[data-history-tab]')];
 const historyPanels = [...document.querySelectorAll('[data-history-panel]')];
 
 if (historyTabs.length && historyPanels.length) {
-  const selectHistoryMoment = (selectedTab) => {
+  const progress = document.querySelector('[data-history-progress]');
+  const current = document.querySelector('[data-history-current]');
+  const total = document.querySelector('[data-history-total]');
+  const previous = document.querySelector('[data-history-previous]');
+  const next = document.querySelector('[data-history-next]');
+
+  if (total) total.textContent = String(historyTabs.length);
+
+  const selectHistoryMoment = (selectedTab, moveFocus = false, scrollTab = true) => {
     const moment = selectedTab.dataset.historyTab;
-    historyTabs.forEach((tab) => tab.setAttribute('aria-selected', String(tab === selectedTab)));
+    const activeIndex = historyTabs.indexOf(selectedTab);
+    historyTabs.forEach((tab) => {
+      const selected = tab === selectedTab;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+    });
     historyPanels.forEach((panel) => {
       const selected = panel.dataset.historyPanel === moment;
       panel.hidden = !selected;
       panel.classList.toggle('is-active', selected);
     });
+    if (progress) progress.style.width = `${(activeIndex / (historyTabs.length - 1)) * 100}%`;
+    if (current) current.textContent = String(activeIndex + 1);
+    if (previous) previous.disabled = activeIndex === 0;
+    if (next) next.disabled = activeIndex === historyTabs.length - 1;
+    if (scrollTab) selectedTab.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
+    if (moveFocus) selectedTab.focus();
   };
 
-  historyTabs.forEach((tab, index) => {
+  historyTabs.forEach((tab) => {
     tab.addEventListener('click', () => selectHistoryMoment(tab));
     tab.addEventListener('keydown', (event) => {
       if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
       event.preventDefault();
-      let nextIndex = index;
-      if (event.key === 'ArrowRight') nextIndex = (index + 1) % historyTabs.length;
-      if (event.key === 'ArrowLeft') nextIndex = (index - 1 + historyTabs.length) % historyTabs.length;
+      const activeIndex = historyTabs.indexOf(tab);
+      let nextIndex = activeIndex;
+      if (event.key === 'ArrowRight') nextIndex = (activeIndex + 1) % historyTabs.length;
+      if (event.key === 'ArrowLeft') nextIndex = (activeIndex - 1 + historyTabs.length) % historyTabs.length;
       if (event.key === 'Home') nextIndex = 0;
       if (event.key === 'End') nextIndex = historyTabs.length - 1;
-      historyTabs[nextIndex].focus();
-      selectHistoryMoment(historyTabs[nextIndex]);
+      selectHistoryMoment(historyTabs[nextIndex], true);
     });
   });
-}
 
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  previous?.addEventListener('click', () => {
+    const activeIndex = historyTabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true');
+    selectHistoryMoment(historyTabs[Math.max(0, activeIndex - 1)], true);
+  });
+
+  next?.addEventListener('click', () => {
+    const activeIndex = historyTabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true');
+    selectHistoryMoment(historyTabs[Math.min(historyTabs.length - 1, activeIndex + 1)], true);
+  });
+
+  selectHistoryMoment(historyTabs.find((tab) => tab.getAttribute('aria-selected') === 'true') || historyTabs[0], false, false);
+}
 
 const heroCarousel = document.querySelector('[data-hero-carousel]');
 
