@@ -11,3 +11,7 @@ La página `historia.html` incorpora una cronología interactiva de nueve etapas
 Haz una copia del alojamiento actual antes de sustituir sus archivos. Si cambias de alojamiento, conserva correctamente los registros DNS de la web y del correo y activa el certificado HTTPS.
 
 Las páginas están configuradas para permitir su indexación mediante `index, follow`.
+
+## Archivo histórico
+
+La cronología y los apartados educativos incorporan una selección de las memorias originales de la Fundación. Las imágenes se han recortado, restaurado y optimizado para web conservando su contenido real. La fotografía de Cinecito incluida en la etapa de 1993 es una imagen de archivo acreditada a Paco Manzano y no pretende fecharse en ese año.

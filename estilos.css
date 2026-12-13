@@ -746,6 +746,23 @@ details a { color: var(--blue); font-weight: 700; }
   .olive-person { min-height: 0; }
 }
 
+/* Archivo histórico: recortes restaurados a partir de las memorias originales. */
+.memory-feature { background: linear-gradient(135deg, #dfe7ef, #f3f6f9 52%, #d7e0e9); }
+.memory-feature-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(12rem, 19rem); gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
+.memory-feature-inner > div { max-width: 62ch; }
+.memory-feature-inner h2, .memory-feature-inner h3 { margin: .25rem 0 .75rem; }
+.memory-feature-inline { margin: 1.8rem 0 2.4rem; padding: clamp(1rem, 3vw, 1.6rem); border: 1px solid #aebdcb; border-radius: 20px; background: linear-gradient(145deg, #f8fafc, #e5ebf1); box-shadow: 0 18px 48px #102e4c16; }
+.memory-artifact, .history-panel .memory-artifact { min-height: 0; margin: 0; overflow: visible; background: transparent; }
+.memory-artifact img, .history-panel .memory-artifact img { display: block; width: 100%; height: auto; min-height: 0; max-height: none; padding: 0; object-fit: contain; border: 1px solid #9fb0c1; border-radius: 10px; background: #fff; box-shadow: 0 16px 35px #0a27442b; transition: transform .3s ease, box-shadow .3s ease; }
+.memory-artifact:hover img { transform: translateY(-4px) rotate(.3deg); box-shadow: 0 22px 42px #0a27443b; }
+.memory-artifact-wide { max-width: 26rem; margin-top: 1.25rem !important; }
+.memory-artifact-poster { width: min(100%, 16rem); margin-top: 1.25rem !important; }
+.memory-artifact-school { width: min(100%, 14rem); justify-self: center; }
+.memory-artifact figcaption { margin-top: .6rem; color: #29455f; font-size: .82rem; font-weight: 680; line-height: 1.45; }
+.history-panel .memory-artifact::before, .history-panel .memory-artifact::after { display: none; }
+.history-photo-credit figcaption { position: absolute; z-index: 3; right: .75rem; bottom: .75rem; padding: .3rem .6rem; border-radius: 5px; background: #061327e6; color: #fff; font-size: .72rem; }
+@media (max-width: 680px) { .memory-feature-inner { grid-template-columns: minmax(0, 1fr); } .memory-artifact-school { justify-self: start; } }
+
 @media (prefers-reduced-motion: reduce) {
   .history-progress span, .history-panel img, .story-photo img { transition: none; }
   .history-panel.is-active { animation: none; }
