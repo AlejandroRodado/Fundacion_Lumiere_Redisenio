@@ -4,7 +4,7 @@ Documento de trabajo para presentar tres presupuestos independientes. Los import
 
 ## 1. Diseño y desarrollo de la nueva web
 
-**Importe orientativo: 750 €**
+**Importe orientativo: 460 €**
 
 Incluye:
 
@@ -26,7 +26,7 @@ No incluye redacción biográfica completa, producción audiovisual, compra de f
 
 ## 2. Migración, dominio y publicación
 
-**Importe orientativo: 180 €**
+**Importe orientativo: 140 €**
 
 Incluye:
 
