@@ -760,6 +760,7 @@ details a { color: var(--blue); font-weight: 700; }
 .memory-artifact-school { width: min(100%, 14rem); justify-self: center; }
 .memory-artifact-people { width: min(100%, 18rem); margin-top: 1.25rem !important; }
 .history-archive-landscape img { object-fit: contain; background: linear-gradient(135deg, #f8fafc, #dce5ee); }
+.history-archive-portrait img { object-fit: contain; padding: clamp(.5rem, 1.5vw, 1rem); background: linear-gradient(145deg, #07152b, #174978); }
 .world-story-teaser { padding: clamp(2.4rem, 6vw, 5rem) 0; overflow: hidden; background: radial-gradient(circle at 85% 20%, #7db7f22e, transparent 30%), linear-gradient(115deg, #06152b, #0d3765 62%, #10213b); color: #fff; }
 .world-story-teaser-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(1.5rem, 5vw, 4rem); }
 .world-story-teaser h2 { max-width: 17ch; margin: .25rem 0 .75rem; color: #fff; }
@@ -808,12 +809,8 @@ details a { color: var(--blue); font-weight: 700; }
 .archive-shot:nth-child(4) img { object-position: center 24%; }
 .archive-shot span { position: absolute; inset: auto .65rem .65rem; padding: .65rem .8rem; border: 1px solid #d8e8f74d; border-radius: 10px; background: #07152bcc; text-align: left; font-weight: 720; backdrop-filter: blur(7px); }
 .archive-shot span small { display: block; margin-bottom: .18rem; color: #b9d8f6; font-size: .68rem; font-weight: 760; letter-spacing: .1em; text-transform: uppercase; }
-.archive-shot-memory { border-color: #9eb4ca; background: linear-gradient(145deg, #e8edf2, #aeb9c5); box-shadow: 0 18px 38px #0a213c2b, inset 0 0 0 1px #ffffff5c; transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; }
-.archive-shot-memory::before { content: "Memoria gráfica"; position: absolute; z-index: 2; top: .7rem; left: .7rem; padding: .32rem .55rem; border: 1px solid #e8f3ff70; border-radius: 999px; background: #07152bd9; color: #eaf5ff; font-size: .61rem; font-weight: 780; letter-spacing: .1em; text-transform: uppercase; backdrop-filter: blur(7px); }
 .archive-shot-document img { object-fit: contain; padding: .7rem; background: linear-gradient(145deg, #eef2f6, #aeb9c5); }
 .archive-shot:is(:hover, :focus-visible) img { transform: scale(1.055); filter: brightness(1.08); }
-.archive-shot-memory:is(:hover, :focus-visible) { border-color: #e8f4ff; box-shadow: 0 24px 48px #0a32644d, 0 0 0 3px #8ec5ff38; transform: translateY(-3px); }
-.archive-shot-memory:is(:hover, :focus-visible) img { filter: brightness(1.08) saturate(1.05); }
 .olive-band { overflow: hidden; background: radial-gradient(circle at 84% 14%, #768d3845, transparent 34%), linear-gradient(120deg, #112818, #274a2b 62%, #172f1c); color: #fff; }
 .olive-band .section-label { color: #d5e8a7; }
 .olive-band .tv-poster { border-color: #dbe8b159; }

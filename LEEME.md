@@ -22,4 +22,8 @@ El apartado «De La Solana al mundo» reúne la expansión internacional documen
 
 La portada incorpora además un archivo fotográfico y de memoria gráfica ampliado. Junto a las fotografías actuales aparecen carteles, bocetos y documentos históricos restaurados, presentados en una galería interactiva que permite ampliar cada pieza.
 
+Todas las piezas del archivo comparten el mismo hover discreto: una ampliación suave de la imagen sin capas adicionales que oculten su contenido.
+
 El acceso «Ver la etapa internacional» abre directamente la etapa correspondiente de la cronología, con la presencia en Cannes, el recorrido por distintos países, las personalidades vinculadas a Cinecito y enlaces a los galardones y al archivo gráfico.
+
+En la etapa «Al mundo», la composición vertical de personalidades ocupa la imagen principal y el documento horizontal de Cannes se muestra completo dentro del relato para mejorar su lectura.
