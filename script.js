@@ -157,7 +157,15 @@ if (historyTabs.length && historyPanels.length) {
     selectHistoryMoment(historyTabs[Math.min(historyTabs.length - 1, activeIndex + 1)], true);
   });
 
-  selectHistoryMoment(historyTabs.find((tab) => tab.getAttribute('aria-selected') === 'true') || historyTabs[0], false, false);
+  const selectLinkedHistoryMoment = () => {
+    const linkedTab = historyTabs.find((tab) => `#${tab.id}` === window.location.hash);
+    if (!linkedTab) return false;
+    selectHistoryMoment(linkedTab, false, false);
+    return true;
+  };
+
+  selectLinkedHistoryMoment() || selectHistoryMoment(historyTabs.find((tab) => tab.getAttribute('aria-selected') === 'true') || historyTabs[0], false, false);
+  window.addEventListener('hashchange', selectLinkedHistoryMoment);
 }
 
 const heroCarousel = document.querySelector('[data-hero-carousel]');

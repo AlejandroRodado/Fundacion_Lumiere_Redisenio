@@ -21,3 +21,5 @@ La cronología ampliada documenta el origen de Antonio Mayoralas, la creación d
 El apartado «De La Solana al mundo» reúne la expansión internacional documentada en las memorias, la presencia en Cannes y la relación de Cinecito con personalidades y reconocimientos cinematográficos.
 
 La portada incorpora además un archivo fotográfico y de memoria gráfica ampliado. Junto a las fotografías actuales aparecen carteles, bocetos y documentos históricos restaurados, presentados en una galería interactiva que permite ampliar cada pieza.
+
+El acceso «Ver la etapa internacional» abre directamente la etapa correspondiente de la cronología, con la presencia en Cannes, el recorrido por distintos países, las personalidades vinculadas a Cinecito y enlaces a los galardones y al archivo gráfico.
