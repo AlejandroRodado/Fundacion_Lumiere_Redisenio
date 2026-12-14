@@ -1,6 +1,6 @@
 const menu = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.site-nav');
-const mobileLayout = window.matchMedia('(max-width: 680px)');
+const mobileLayout = window.matchMedia('(max-width: 900px)');
 
 menu.hidden = false;
 
@@ -288,6 +288,9 @@ if (worldCopy && worldStops.length) {
     });
     worldCopy.querySelector('strong').textContent = selected.dataset.worldTitle;
     worldCopy.querySelector('span').textContent = selected.dataset.worldText;
+    worldCopy.classList.remove('is-changing');
+    void worldCopy.offsetWidth;
+    worldCopy.classList.add('is-changing');
     if (moveFocus) selected.focus();
   };
   worldStops.forEach((stop, index) => {

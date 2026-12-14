@@ -29,3 +29,13 @@ El acceso «Ver la etapa internacional» abre directamente la etapa correspondie
 En la etapa «Al mundo», la composición vertical de personalidades ocupa la imagen principal y el documento horizontal de Cannes se muestra completo dentro del relato para mejorar su lectura.
 
 El mapa internacional funciona de manera independiente: al seleccionar España, Francia, Italia, Chile o Argentina actualiza la explicación, el estado visual y los atributos de accesibilidad del país activo.
+
+## Cierre visual y rendimiento
+
+El antiguo mapa circular se ha sustituido por cinco pestañas rectangulares: blancas en reposo, plateadas al pasar el cursor y azules cuando están seleccionadas. En móvil se ordenan en una única columna y conservan áreas táctiles amplias.
+
+El menú adaptable se activa ahora antes de que los enlaces de la cabecera queden comprimidos. También se han ampliado varios controles táctiles y se ha reducido la imagen auxiliar de Cinecito al tamaño necesario para su uso real.
+
+Se han retirado del paquete final tres fotografías originales de varios megabytes, un collage PNG y el vídeo de introducción que no estaban referenciados por ninguna página. Los archivos permanecen conservados en la versión anterior del proyecto.
+
+La dirección pública de contacto se unifica en la sede de Colmenar Viejo. El bloque conserva los dos teléfonos y el correo electrónico de organización. Carboneros permanece únicamente en los contenidos del proyecto El Aceite de la Vida y deja de mostrarse como dirección postal de la Fundación.
