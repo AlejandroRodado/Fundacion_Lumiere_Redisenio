@@ -278,6 +278,34 @@ if (cinecitoGuide) {
     trigger.setAttribute('aria-expanded', String(!open));
     guideMenu.hidden = open;
   });
+
+const worldCopy = document.querySelector('[data-world-copy]');
+const worldStops = [...document.querySelectorAll('[data-world-stop]')];
+if (worldCopy && worldStops.length) {
+  const selectWorldStop = (selected, moveFocus = false) => {
+    worldStops.forEach((stop) => {
+      const active = stop === selected;
+      stop.classList.toggle('is-active', active);
+      stop.setAttribute('aria-pressed', String(active));
+    });
+    worldCopy.querySelector('strong').textContent = selected.dataset.worldTitle;
+    worldCopy.querySelector('span').textContent = selected.dataset.worldText;
+    if (moveFocus) selected.focus();
+  };
+  worldStops.forEach((stop, index) => {
+    stop.addEventListener('click', () => selectWorldStop(stop));
+    stop.addEventListener('keydown', (event) => {
+      if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      let nextIndex = index;
+      if (event.key === 'ArrowRight') nextIndex = (index + 1) % worldStops.length;
+      if (event.key === 'ArrowLeft') nextIndex = (index - 1 + worldStops.length) % worldStops.length;
+      if (event.key === 'Home') nextIndex = 0;
+      if (event.key === 'End') nextIndex = worldStops.length - 1;
+      selectWorldStop(worldStops[nextIndex], true);
+    });
+  });
+}
   guideMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click', (event) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
     event.preventDefault();
