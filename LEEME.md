@@ -15,3 +15,5 @@ Las páginas están configuradas para permitir su indexación mediante `index, f
 ## Archivo histórico
 
 La cronología y los apartados educativos incorporan una selección de las memorias originales de la Fundación. Las imágenes se han recortado, restaurado y optimizado para web conservando su contenido real. La fotografía de Cinecito incluida en la etapa de 1993 es una imagen de archivo acreditada a Paco Manzano y no pretende fecharse en ese año.
+
+La cronología ampliada documenta el origen de Antonio Mayoralas, la creación de Cinecito, el Centenario del Cine, la constitución de la Fundación, sus programas educativos, el apoyo a nuevos realizadores y el regreso del legado a La Solana. Se han excluido contenidos publicitarios, repeticiones y datos que no podían situarse con suficiente contexto.

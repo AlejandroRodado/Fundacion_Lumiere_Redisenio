@@ -758,6 +758,7 @@ details a { color: var(--blue); font-weight: 700; }
 .memory-artifact-wide { max-width: 26rem; margin-top: 1.25rem !important; }
 .memory-artifact-poster { width: min(100%, 16rem); margin-top: 1.25rem !important; }
 .memory-artifact-school { width: min(100%, 14rem); justify-self: center; }
+.memory-artifact-people { width: min(100%, 18rem); margin-top: 1.25rem !important; }
 .memory-artifact figcaption { margin-top: .6rem; color: #29455f; font-size: .82rem; font-weight: 680; line-height: 1.45; }
 .history-panel .memory-artifact::before, .history-panel .memory-artifact::after { display: none; }
 .history-photo-credit figcaption { position: absolute; z-index: 3; right: .75rem; bottom: .75rem; padding: .3rem .6rem; border-radius: 5px; background: #061327e6; color: #fff; font-size: .72rem; }
