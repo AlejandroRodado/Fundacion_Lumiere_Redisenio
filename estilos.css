@@ -866,9 +866,13 @@ details a { color: var(--blue); font-weight: 700; }
   .history-real-cover { justify-self: center; }
 }
 @media (max-width: 520px) {
-  .archive-gallery-grid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 16rem; }
+  /* Cada tarjeta ocupa su propia fila y determina su altura real. */
+  .archive-gallery-grid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; grid-auto-flow: row; }
+  .archive-shot { display: block; width: 100%; min-height: 0; height: 16rem; }
   .archive-shot-wide { grid-column: auto; }
-  .archive-shot-tall { grid-row: auto; min-height: 28rem; }
+  .archive-shot-tall { grid-row: auto; height: clamp(20rem, 120vw, 28rem); }
+  .archive-shot img { display: block; min-height: 0; }
+  .archive-shot span { overflow-wrap: anywhere; }
   .activity-map { min-height: 21rem; border-radius: 28px; }
   .map-pin { font-size: .7rem; }
   .cinecito-guide-trigger span { display: none; }
