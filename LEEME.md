@@ -19,3 +19,5 @@ La cronología y los apartados educativos incorporan una selección de las memor
 La cronología ampliada documenta el origen de Antonio Mayoralas, la creación de Cinecito, el Centenario del Cine, la constitución de la Fundación, sus programas educativos, el apoyo a nuevos realizadores y el regreso del legado a La Solana. Se han excluido contenidos publicitarios, repeticiones y datos que no podían situarse con suficiente contexto.
 
 El apartado «De La Solana al mundo» reúne la expansión internacional documentada en las memorias, la presencia en Cannes y la relación de Cinecito con personalidades y reconocimientos cinematográficos.
+
+La portada incorpora además un archivo fotográfico y de memoria gráfica ampliado. Junto a las fotografías actuales aparecen carteles, bocetos y documentos históricos restaurados, presentados en una galería interactiva que permite ampliar cada pieza.
