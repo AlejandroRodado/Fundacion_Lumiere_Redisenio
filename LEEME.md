@@ -27,3 +27,5 @@ Todas las piezas del archivo comparten el mismo hover discreto: una ampliación 
 El acceso «Ver la etapa internacional» abre directamente la etapa correspondiente de la cronología, con la presencia en Cannes, el recorrido por distintos países, las personalidades vinculadas a Cinecito y enlaces a los galardones y al archivo gráfico.
 
 En la etapa «Al mundo», la composición vertical de personalidades ocupa la imagen principal y el documento horizontal de Cannes se muestra completo dentro del relato para mejorar su lectura.
+
+El mapa internacional funciona de manera independiente: al seleccionar España, Francia, Italia, Chile o Argentina actualiza la explicación, el estado visual y los atributos de accesibilidad del país activo.

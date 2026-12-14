@@ -277,16 +277,6 @@ document.querySelectorAll('.map-pin').forEach((pin) => pin.addEventListener('cli
   }
 }));
 
-const cinecitoGuide = document.querySelector('[data-cinecito-guide]');
-if (cinecitoGuide) {
-  const trigger = cinecitoGuide.querySelector('.cinecito-guide-trigger');
-  const guideMenu = cinecitoGuide.querySelector('.cinecito-guide-menu');
-  trigger.addEventListener('click', () => {
-    const open = trigger.getAttribute('aria-expanded') === 'true';
-    trigger.setAttribute('aria-expanded', String(!open));
-    guideMenu.hidden = open;
-  });
-
 const worldCopy = document.querySelector('[data-world-copy]');
 const worldStops = [...document.querySelectorAll('[data-world-stop]')];
 if (worldCopy && worldStops.length) {
@@ -314,6 +304,17 @@ if (worldCopy && worldStops.length) {
     });
   });
 }
+
+const cinecitoGuide = document.querySelector('[data-cinecito-guide]');
+if (cinecitoGuide) {
+  const trigger = cinecitoGuide.querySelector('.cinecito-guide-trigger');
+  const guideMenu = cinecitoGuide.querySelector('.cinecito-guide-menu');
+  trigger.addEventListener('click', () => {
+    const open = trigger.getAttribute('aria-expanded') === 'true';
+    trigger.setAttribute('aria-expanded', String(!open));
+    guideMenu.hidden = open;
+  });
+
   guideMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click', (event) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
     event.preventDefault();
