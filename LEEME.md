@@ -39,3 +39,5 @@ El menú adaptable se activa ahora antes de que los enlaces de la cabecera quede
 Se han retirado del paquete final tres fotografías originales de varios megabytes, un collage PNG y el vídeo de introducción que no estaban referenciados por ninguna página. Los archivos permanecen conservados en la versión anterior del proyecto.
 
 La dirección pública de contacto se unifica en la sede de Colmenar Viejo. El bloque conserva los dos teléfonos y el correo electrónico de organización. Carboneros permanece únicamente en los contenidos del proyecto El Aceite de la Vida y deja de mostrarse como dirección postal de la Fundación.
+
+El acceso flotante «¿Qué quieres descubrir?» fija el avatar de Cinecito en 48 × 48 píxeles y limita la anchura total del botón para evitar que las dimensiones internas de la imagen deformen el componente en portátiles.
