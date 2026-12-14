@@ -894,3 +894,75 @@ details a { color: var(--blue); font-weight: 700; }
   .gallery-close { width: 2.75rem; }
 }
 
+
+.mail-picker-dialog {
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: linear-gradient(160deg, var(--page-silver-light), var(--silver));
+  color: var(--ink);
+  max-width: min(26rem, calc(100% - 2rem));
+  width: 100%;
+  box-shadow: 0 20px 50px #07152b66;
+}
+
+.mail-picker-dialog::backdrop {
+  background: #07152ba6;
+  backdrop-filter: blur(4px);
+}
+
+.mail-picker-box {
+  position: relative;
+  padding: 1.6rem;
+}
+
+.mail-picker-close {
+  position: absolute;
+  top: .85rem;
+  right: .85rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  cursor: pointer;
+  line-height: 1;
+}
+
+.mail-picker-close:hover {
+  background: var(--navy);
+  color: var(--white);
+  border-color: var(--navy);
+}
+
+.mail-picker-box h3 {
+  font-size: 1.65rem;
+  line-height: 1.1;
+  color: var(--dark);
+}
+
+.mail-picker-address {
+  margin-top: .45rem;
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.mail-picker-options {
+  display: grid;
+  gap: .65rem;
+  margin-top: 1.2rem;
+}
+
+.mail-picker-options .button {
+  width: 100%;
+}
+
+.mail-picker-feedback {
+  min-height: 1.2rem;
+  margin-top: .75rem;
+  font-size: .85rem;
+  font-weight: 650;
+  color: var(--blue);
+}

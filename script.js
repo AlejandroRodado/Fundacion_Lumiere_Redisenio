@@ -377,3 +377,101 @@ if (!reducedMotion.matches && window.matchMedia('(pointer: fine)').matches) {
   });
 }
 
+const mailLinks = [...document.querySelectorAll('a[href^="mailto:"]')];
+
+if (mailLinks.length) {
+  const emailAddress = 'organizacion@fundacionlumiere.org';
+  let pickerDialog = document.querySelector('[data-mail-picker]');
+
+  if (!pickerDialog) {
+    pickerDialog = document.createElement('dialog');
+    pickerDialog.className = 'mail-picker-dialog';
+    pickerDialog.setAttribute('data-mail-picker', '');
+    pickerDialog.setAttribute('aria-label', 'Elegir aplicación de correo');
+    pickerDialog.innerHTML = `
+      <div class="mail-picker-box">
+        <button type="button" class="mail-picker-close" data-mail-close aria-label="Cerrar selector">×</button>
+        <p class="section-label">Enviar correo</p>
+        <h3>¿Cómo quieres escribirnos?</h3>
+        <p class="mail-picker-address">${emailAddress}</p>
+        <div class="mail-picker-options">
+          <a class="button button-primary" data-mail-native href="#">App de correo del dispositivo</a>
+          <a class="button button-dark-outline" data-mail-gmail target="_blank" rel="noopener noreferrer" href="#">Abrir en Gmail (web)</a>
+          <a class="button button-dark-outline" data-mail-outlook target="_blank" rel="noopener noreferrer" href="#">Abrir en Outlook (web)</a>
+          <button type="button" class="button button-dark-outline" data-mail-copy>Copiar dirección</button>
+        </div>
+        <p class="mail-picker-feedback" data-mail-feedback role="status" aria-live="polite"></p>
+      </div>
+    `;
+    document.body.appendChild(pickerDialog);
+  }
+
+  const nativeLink = pickerDialog.querySelector('[data-mail-native]');
+  const gmailLink = pickerDialog.querySelector('[data-mail-gmail]');
+  const outlookLink = pickerDialog.querySelector('[data-mail-outlook]');
+  const copyButton = pickerDialog.querySelector('[data-mail-copy]');
+  const closeButton = pickerDialog.querySelector('[data-mail-close]');
+  const feedback = pickerDialog.querySelector('[data-mail-feedback]');
+
+  const parseMailto = (href) => {
+    try {
+      const url = new URL(href);
+      const to = decodeURIComponent(url.pathname || emailAddress).trim() || emailAddress;
+      const subject = url.searchParams.get('subject') || '';
+      const body = url.searchParams.get('body') || '';
+      return { to, subject, body };
+    } catch {
+      return { to: emailAddress, subject: '', body: '' };
+    }
+  };
+
+  mailLinks.forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+
+      const { to, subject, body } = parseMailto(link.getAttribute('href') || '');
+      pickerDialog.querySelector('.mail-picker-address').textContent = to;
+      feedback.textContent = '';
+
+      nativeLink.href = link.getAttribute('href') || `mailto:${to}`;
+
+      const gmailUrl = new URL('https://mail.google.com/mail/');
+      gmailUrl.searchParams.set('view', 'cm');
+      gmailUrl.searchParams.set('fs', '1');
+      gmailUrl.searchParams.set('to', to);
+      if (subject) gmailUrl.searchParams.set('su', subject);
+      if (body) gmailUrl.searchParams.set('body', body);
+      gmailLink.href = gmailUrl.toString();
+
+      const outlookUrl = new URL('https://outlook.live.com/mail/0/deeplink/compose');
+      outlookUrl.searchParams.set('to', to);
+      if (subject) outlookUrl.searchParams.set('subject', subject);
+      if (body) outlookUrl.searchParams.set('body', body);
+      outlookLink.href = outlookUrl.toString();
+
+      copyButton.dataset.email = to;
+
+      if (typeof pickerDialog.showModal === 'function') {
+        pickerDialog.showModal();
+      } else {
+        window.location.href = nativeLink.href;
+      }
+    });
+  });
+
+  copyButton.addEventListener('click', async () => {
+    const targetEmail = copyButton.dataset.email || emailAddress;
+    try {
+      await navigator.clipboard.writeText(targetEmail);
+      feedback.textContent = `Dirección copiada: ${targetEmail}`;
+    } catch {
+      feedback.textContent = `Copia manualmente: ${targetEmail}`;
+    }
+  });
+
+  closeButton.addEventListener('click', () => pickerDialog.close());
+  pickerDialog.addEventListener('click', (event) => {
+    if (event.target === pickerDialog) pickerDialog.close();
+  });
+}
