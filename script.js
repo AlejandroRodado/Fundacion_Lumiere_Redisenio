@@ -98,76 +98,6 @@ openLinkedDetails();
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-const historyTabs = [...document.querySelectorAll('[data-history-tab]')];
-const historyPanels = [...document.querySelectorAll('[data-history-panel]')];
-
-if (historyTabs.length && historyPanels.length) {
-  const progress = document.querySelector('[data-history-progress]');
-  const current = document.querySelector('[data-history-current]');
-  const total = document.querySelector('[data-history-total]');
-  const previous = document.querySelector('[data-history-previous]');
-  const next = document.querySelector('[data-history-next]');
-
-  if (total) total.textContent = String(historyTabs.length);
-
-  const selectHistoryMoment = (selectedTab, moveFocus = false, scrollTab = true) => {
-    const moment = selectedTab.dataset.historyTab;
-    const activeIndex = historyTabs.indexOf(selectedTab);
-    historyTabs.forEach((tab, index) => {
-      const selected = tab === selectedTab;
-      tab.setAttribute('aria-selected', String(selected));
-      tab.tabIndex = selected ? 0 : -1;
-      tab.classList.toggle('is-past', index < activeIndex);
-    });
-    historyPanels.forEach((panel) => {
-      const selected = panel.dataset.historyPanel === moment;
-      panel.hidden = !selected;
-      panel.classList.toggle('is-active', selected);
-    });
-    if (progress) progress.style.width = `${(activeIndex / (historyTabs.length - 1)) * 100}%`;
-    if (current) current.textContent = String(activeIndex + 1);
-    if (previous) previous.disabled = activeIndex === 0;
-    if (next) next.disabled = activeIndex === historyTabs.length - 1;
-    if (scrollTab) selectedTab.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
-    if (moveFocus) selectedTab.focus();
-  };
-
-  historyTabs.forEach((tab) => {
-    tab.addEventListener('click', () => selectHistoryMoment(tab));
-    tab.addEventListener('keydown', (event) => {
-      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
-      event.preventDefault();
-      const activeIndex = historyTabs.indexOf(tab);
-      let nextIndex = activeIndex;
-      if (event.key === 'ArrowRight') nextIndex = (activeIndex + 1) % historyTabs.length;
-      if (event.key === 'ArrowLeft') nextIndex = (activeIndex - 1 + historyTabs.length) % historyTabs.length;
-      if (event.key === 'Home') nextIndex = 0;
-      if (event.key === 'End') nextIndex = historyTabs.length - 1;
-      selectHistoryMoment(historyTabs[nextIndex], true);
-    });
-  });
-
-  previous?.addEventListener('click', () => {
-    const activeIndex = historyTabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true');
-    selectHistoryMoment(historyTabs[Math.max(0, activeIndex - 1)], true);
-  });
-
-  next?.addEventListener('click', () => {
-    const activeIndex = historyTabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true');
-    selectHistoryMoment(historyTabs[Math.min(historyTabs.length - 1, activeIndex + 1)], true);
-  });
-
-  const selectLinkedHistoryMoment = () => {
-    const linkedTab = historyTabs.find((tab) => `#${tab.id}` === window.location.hash);
-    if (!linkedTab) return false;
-    selectHistoryMoment(linkedTab, false, false);
-    return true;
-  };
-
-  selectLinkedHistoryMoment() || selectHistoryMoment(historyTabs.find((tab) => tab.getAttribute('aria-selected') === 'true') || historyTabs[0], false, false);
-  window.addEventListener('hashchange', selectLinkedHistoryMoment);
-}
-
 const heroCarousel = document.querySelector('[data-hero-carousel]');
 
 if (heroCarousel) {
@@ -474,4 +404,332 @@ if (mailLinks.length) {
   pickerDialog.addEventListener('click', (event) => {
     if (event.target === pickerDialog) pickerDialog.close();
   });
+}
+
+const documentaryReader = document.querySelector('[data-documentary-reader]');
+
+if (documentaryReader) {
+  const volumes = {
+    foundation: {
+      title: 'Fundación Lumière · 1995–2005',
+      shortTitle: 'Fundación Lumière',
+      total: 41,
+      directory: 'volumen-1',
+      chapters: [
+        [1, 'Portada'], [2, 'Índice y objetivos'], [4, 'Jornadas de cine y valores'],
+        [7, 'Aulas de cine'], [10, 'Festivales y cortometrajes'], [13, 'Reconocimientos'],
+        [15, 'Solidaridad'], [18, 'Cinecito y el teatro'], [21, 'Personalidades'],
+        [34, 'Eventos'], [39, 'Ediciones y patronato']
+      ]
+    },
+    cinecito: {
+      title: 'De Cinecito a Euromultiocio · 1993–2005',
+      shortTitle: 'De Cinecito a Euromultiocio',
+      total: 29,
+      directory: 'volumen-2',
+      chapters: [
+        [1, 'Portada'], [2, 'Índice'], [3, 'La promesa'], [4, 'Cinecito nace'],
+        [6, 'Cinecito se presenta'], [7, 'Mascota del cine'], [9, 'Cinecito se promociona'],
+        [13, 'Cinecito líder'], [14, 'La Ciudad del Cine de Cantabria'],
+        [19, 'Promociones'], [26, 'Empresas colaboradoras'], [27, 'Vehículos históricos']
+      ]
+    }
+  };
+
+  const volumeButtons = [...documentaryReader.querySelectorAll('[data-book-volume]')];
+  const previousButtons = [...documentaryReader.querySelectorAll('[data-book-previous]')];
+  const nextButtons = [...documentaryReader.querySelectorAll('[data-book-next]')];
+  const book = documentaryReader.querySelector('[data-book]');
+  const shell = documentaryReader.querySelector('[data-book-shell]');
+  const leftPage = documentaryReader.querySelector('[data-book-left]');
+  const rightPage = documentaryReader.querySelector('[data-book-right]');
+  const turningPage = documentaryReader.querySelector('[data-book-turning]');
+  const chapterSelect = documentaryReader.querySelector('[data-book-chapter]');
+  const pageStatus = documentaryReader.querySelector('[data-book-page-status]');
+  const volumeTitle = documentaryReader.querySelector('[data-book-volume-title]');
+  const progress = documentaryReader.querySelector('[data-book-progress]');
+  const zoomButton = documentaryReader.querySelector('[data-book-zoom]');
+  const fullscreenButton = documentaryReader.querySelector('[data-book-fullscreen]');
+  const zoomDialog = document.querySelector('[data-book-dialog]');
+  const zoomPages = zoomDialog?.querySelector('[data-book-dialog-pages]');
+  const closeZoomButton = zoomDialog?.querySelector('[data-book-dialog-close]');
+  const mobileBook = window.matchMedia('(max-width: 760px)');
+
+  let activeVolume = 'foundation';
+  let currentPage = 1;
+  let isTurning = false;
+  let pointerStartX = null;
+
+  const pageUrl = (page) => {
+    const volume = volumes[activeVolume];
+    return `assets/memoria-documental/${volume.directory}/pagina-${String(page).padStart(2, '0')}.webp`;
+  };
+
+  const lastDesktopStart = () => {
+    const total = volumes[activeVolume].total;
+    if (total <= 1) return 1;
+    return total % 2 === 0 ? total : total - 1;
+  };
+
+  const normalisePage = (page) => {
+    const total = volumes[activeVolume].total;
+    const safePage = Math.min(total, Math.max(1, Number(page) || 1));
+    if (mobileBook.matches || safePage === 1) return safePage;
+    return safePage % 2 === 0 ? safePage : safePage - 1;
+  };
+
+  const visiblePages = (page = currentPage) => {
+    const total = volumes[activeVolume].total;
+    if (mobileBook.matches) return [page];
+    if (page === 1) return [null, 1];
+    return [page, page + 1 <= total ? page + 1 : null];
+  };
+
+  const setStaticPage = (element, page, side) => {
+    const image = element.querySelector('img');
+    const number = element.querySelector('.book-page-number');
+    element.classList.toggle('is-empty', !page);
+    element.setAttribute('aria-hidden', String(!page));
+    if (!page) {
+      image.removeAttribute('src');
+      image.alt = '';
+      if (number) number.textContent = '';
+      return;
+    }
+    image.src = pageUrl(page);
+    image.alt = `Página ${page} de ${volumes[activeVolume].total} del volumen ${volumes[activeVolume].title}`;
+    if (number) number.textContent = String(page);
+    element.dataset.page = String(page);
+    element.dataset.side = side;
+  };
+
+  const setTurningFace = (selector, page) => {
+    const image = turningPage.querySelector(selector);
+    if (!page) {
+      image.removeAttribute('src');
+      image.alt = '';
+      return;
+    }
+    image.src = pageUrl(page);
+    image.alt = '';
+  };
+
+  const updateChapterSelection = () => {
+    const chapters = volumes[activeVolume].chapters;
+    const chapter = [...chapters].reverse().find(([page]) => page <= currentPage) || chapters[0];
+    chapterSelect.value = String(chapter[0]);
+  };
+
+  const preloadAround = () => {
+    const total = volumes[activeVolume].total;
+    const candidates = mobileBook.matches
+      ? [currentPage - 1, currentPage + 1]
+      : [currentPage - 2, currentPage + 2, currentPage + 3];
+    candidates.filter((page) => page >= 1 && page <= total).forEach((page) => {
+      const image = new Image();
+      image.src = pageUrl(page);
+    });
+  };
+
+  const updateControls = () => {
+    const volume = volumes[activeVolume];
+    const pages = visiblePages().filter(Boolean);
+    const canGoBack = currentPage > 1;
+    const canGoForward = mobileBook.matches ? currentPage < volume.total : currentPage < lastDesktopStart();
+    previousButtons.forEach((button) => { button.disabled = !canGoBack || isTurning; });
+    nextButtons.forEach((button) => { button.disabled = !canGoForward || isTurning; });
+    volumeTitle.textContent = volume.shortTitle;
+    pageStatus.textContent = pages.length === 2
+      ? `Páginas ${pages[0]}–${pages[1]} de ${volume.total}`
+      : `Página ${pages[0]} de ${volume.total}`;
+    progress.style.width = `${(Math.max(...pages) / volume.total) * 100}%`;
+    book.setAttribute('aria-label', `${volume.title}. ${pageStatus.textContent}`);
+    updateChapterSelection();
+  };
+
+  const renderBook = () => {
+    currentPage = normalisePage(currentPage);
+    const pages = visiblePages();
+    if (mobileBook.matches) {
+      setStaticPage(leftPage, null, 'left');
+      setStaticPage(rightPage, pages[0], 'right');
+    } else {
+      setStaticPage(leftPage, pages[0], 'left');
+      setStaticPage(rightPage, pages[1], 'right');
+    }
+    updateControls();
+    preloadAround();
+  };
+
+  const finishTurn = (targetPage) => {
+    currentPage = targetPage;
+    isTurning = false;
+    turningPage.classList.remove('is-forward', 'is-backward');
+    setTurningFace('.book-turn-front img', null);
+    setTurningFace('.book-turn-back img', null);
+    renderBook();
+  };
+
+  const turnTo = (targetPage, direction) => {
+    if (isTurning || targetPage === currentPage) return;
+    targetPage = normalisePage(targetPage);
+    const currentPages = visiblePages();
+    const targetPages = visiblePages(targetPage);
+
+    if (reducedMotion.matches) {
+      currentPage = targetPage;
+      renderBook();
+      return;
+    }
+
+    isTurning = true;
+    updateControls();
+    turningPage.classList.remove('is-forward', 'is-backward');
+
+    if (mobileBook.matches) {
+      setStaticPage(rightPage, targetPages[0], 'right');
+      setTurningFace('.book-turn-front img', currentPages[0]);
+      setTurningFace('.book-turn-back img', targetPages[0]);
+    } else if (direction === 'forward') {
+      setStaticPage(leftPage, currentPages[0], 'left');
+      setStaticPage(rightPage, targetPages[1], 'right');
+      setTurningFace('.book-turn-front img', currentPages[1]);
+      setTurningFace('.book-turn-back img', targetPages[0]);
+    } else {
+      setStaticPage(leftPage, targetPages[0], 'left');
+      setStaticPage(rightPage, currentPages[1], 'right');
+      setTurningFace('.book-turn-front img', currentPages[0]);
+      setTurningFace('.book-turn-back img', targetPages[1]);
+    }
+
+    let completed = false;
+    const complete = () => {
+      if (completed) return;
+      completed = true;
+      finishTurn(targetPage);
+    };
+    turningPage.addEventListener('animationend', complete, { once: true });
+    window.setTimeout(complete, 950);
+    requestAnimationFrame(() => turningPage.classList.add(direction === 'forward' ? 'is-forward' : 'is-backward'));
+  };
+
+  const goNext = () => {
+    const volume = volumes[activeVolume];
+    if (mobileBook.matches) {
+      if (currentPage < volume.total) turnTo(currentPage + 1, 'forward');
+      return;
+    }
+    if (currentPage < lastDesktopStart()) turnTo(currentPage === 1 ? 2 : currentPage + 2, 'forward');
+  };
+
+  const goPrevious = () => {
+    if (currentPage <= 1) return;
+    if (mobileBook.matches) {
+      turnTo(currentPage - 1, 'backward');
+      return;
+    }
+    turnTo(currentPage <= 2 ? 1 : currentPage - 2, 'backward');
+  };
+
+  const populateChapters = () => {
+    chapterSelect.replaceChildren();
+    volumes[activeVolume].chapters.forEach(([page, label]) => {
+      const option = document.createElement('option');
+      option.value = String(page);
+      option.textContent = `${label} · pág. ${page}`;
+      chapterSelect.appendChild(option);
+    });
+  };
+
+  const selectVolume = (key, moveFocus = false) => {
+    if (!volumes[key] || isTurning) return;
+    activeVolume = key;
+    currentPage = 1;
+    volumeButtons.forEach((button) => {
+      const selected = button.dataset.bookVolume === key;
+      button.setAttribute('aria-selected', String(selected));
+      button.tabIndex = selected ? 0 : -1;
+      if (selected && moveFocus) button.focus();
+    });
+    populateChapters();
+    renderBook();
+  };
+
+  const openZoom = () => {
+    if (!zoomDialog || !zoomPages) return;
+    zoomPages.replaceChildren();
+    visiblePages().filter(Boolean).forEach((page) => {
+      const image = document.createElement('img');
+      image.src = pageUrl(page);
+      image.alt = `Página ${page} de ${volumes[activeVolume].title}`;
+      image.width = 707;
+      image.height = 1000;
+      zoomPages.appendChild(image);
+    });
+    if (typeof zoomDialog.showModal === 'function') zoomDialog.showModal();
+  };
+
+  previousButtons.forEach((button) => button.addEventListener('click', goPrevious));
+  nextButtons.forEach((button) => button.addEventListener('click', goNext));
+
+  volumeButtons.forEach((button) => {
+    button.addEventListener('click', () => selectVolume(button.dataset.bookVolume));
+    button.addEventListener('keydown', (event) => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      const index = volumeButtons.indexOf(button);
+      let nextIndex = index;
+      if (event.key === 'ArrowRight') nextIndex = (index + 1) % volumeButtons.length;
+      if (event.key === 'ArrowLeft') nextIndex = (index - 1 + volumeButtons.length) % volumeButtons.length;
+      if (event.key === 'Home') nextIndex = 0;
+      if (event.key === 'End') nextIndex = volumeButtons.length - 1;
+      selectVolume(volumeButtons[nextIndex].dataset.bookVolume, true);
+    });
+  });
+
+  chapterSelect.addEventListener('change', () => {
+    currentPage = normalisePage(Number(chapterSelect.value));
+    renderBook();
+  });
+
+  book.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowRight' || event.key === 'PageDown') { event.preventDefault(); goNext(); }
+    if (event.key === 'ArrowLeft' || event.key === 'PageUp') { event.preventDefault(); goPrevious(); }
+    if (event.key === 'Home') { event.preventDefault(); currentPage = 1; renderBook(); }
+    if (event.key === 'End') { event.preventDefault(); currentPage = mobileBook.matches ? volumes[activeVolume].total : lastDesktopStart(); renderBook(); }
+  });
+
+  book.addEventListener('pointerdown', (event) => { pointerStartX = event.clientX; });
+  book.addEventListener('pointerup', (event) => {
+    if (pointerStartX === null) return;
+    const distance = event.clientX - pointerStartX;
+    pointerStartX = null;
+    if (Math.abs(distance) < 45) return;
+    if (distance < 0) goNext(); else goPrevious();
+  });
+  book.addEventListener('pointercancel', () => { pointerStartX = null; });
+
+  zoomButton?.addEventListener('click', openZoom);
+  closeZoomButton?.addEventListener('click', () => zoomDialog.close());
+  zoomDialog?.addEventListener('click', (event) => { if (event.target === zoomDialog) zoomDialog.close(); });
+
+  fullscreenButton?.addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await documentaryReader.requestFullscreen();
+    } catch { /* El navegador puede bloquear la pantalla completa. */ }
+  });
+  document.addEventListener('fullscreenchange', () => {
+    if (fullscreenButton) fullscreenButton.textContent = document.fullscreenElement ? 'Salir de pantalla completa' : 'Pantalla completa';
+  });
+
+  const handleBookModeChange = () => {
+    currentPage = normalisePage(currentPage);
+    renderBook();
+  };
+  if (typeof mobileBook.addEventListener === 'function') mobileBook.addEventListener('change', handleBookModeChange);
+  else mobileBook.addListener(handleBookModeChange);
+
+  populateChapters();
+  renderBook();
 }

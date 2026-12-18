@@ -4,7 +4,7 @@
 
 Descomprime la carpeta y abre `index.html`. La web usa HTML, CSS y JavaScript e incluye la portada, proyectos, Jornadas de Cine en Educación y Valores y los apartados de la Fundación.
 
-La página `historia.html` incorpora una cronología interactiva de nueve etapas, construida a partir del relato de Antonio Mayoralas para la exposición de La Solana de 2026. Puede recorrerse pulsando las fechas, con los botones anterior/siguiente o con las flechas del teclado.
+La página `historia.html` incorpora un libro documental interactivo con las 70 páginas originales entregadas por Antonio Mayoralas. Está dividido en dos volúmenes y puede recorrerse pulsando los lados del libro, con los botones anterior/siguiente, mediante gestos táctiles o con las flechas del teclado.
 
 ## Publicar conservando www.fundacionlumiere.org
 
@@ -14,9 +14,11 @@ Las páginas están configuradas para permitir su indexación mediante `index, f
 
 ## Archivo histórico
 
-La cronología y los apartados educativos incorporan una selección de las memorias originales de la Fundación. Las imágenes se han recortado, restaurado y optimizado para web conservando su contenido real. La fotografía de Cinecito incluida en la etapa de 1993 es una imagen de archivo acreditada a Paco Manzano y no pretende fecharse en ese año.
+El libro conserva el orden y la composición de las memorias originales. Sus páginas se han optimizado para web y se cargan de forma progresiva, manteniendo una resolución adecuada para la vista ampliada sin obligar a descargar todo el archivo al abrir la página.
 
-La cronología ampliada documenta el origen de Antonio Mayoralas, la creación de Cinecito, el Centenario del Cine, la constitución de la Fundación, sus programas educativos, el apoyo a nuevos realizadores y el regreso del legado a La Solana. Se han excluido contenidos publicitarios, repeticiones y datos que no podían situarse con suficiente contexto.
+El volumen I recoge la memoria de Fundación Lumière entre 1995 y 2005. El volumen II documenta el recorrido desde Cinecito hasta Euromultiocio entre 1993 y 2005. El lector incluye capítulos, progreso, pantalla completa y una vista ampliada de las páginas.
+
+La presentación de Antonio Mayoralas se ha corregido de acuerdo con su propio relato: se elimina la referencia a que recorría La Solana en bicicleta y se sitúa el origen en su relación infantil con el Cine Cervantes, el acuerdo para volver a entrar si conseguía ser el primero de la clase y la promesa que realizaría antes de marcharse a Madrid.
 
 El apartado «De La Solana al mundo» reúne la expansión internacional documentada en las memorias, la presencia en Cannes y la relación de Cinecito con personalidades y reconocimientos cinematográficos.
 
@@ -24,9 +26,9 @@ La portada incorpora además un archivo fotográfico y de memoria gráfica ampli
 
 Todas las piezas del archivo comparten el mismo hover discreto: una ampliación suave de la imagen sin capas adicionales que oculten su contenido.
 
-El acceso «Ver la etapa internacional» abre directamente la etapa correspondiente de la cronología, con la presencia en Cannes, el recorrido por distintos países, las personalidades vinculadas a Cinecito y enlaces a los galardones y al archivo gráfico.
+El acceso «Ver la etapa internacional» abre directamente el apartado «De La Solana al mundo», con la presencia en Cannes y el recorrido documentado por distintos países.
 
-En la etapa «Al mundo», la composición vertical de personalidades ocupa la imagen principal y el documento horizontal de Cannes se muestra completo dentro del relato para mejorar su lectura.
+Las composiciones de personalidades, galardones, eventos y materiales promocionales pueden consultarse ahora íntegramente dentro del libro documental.
 
 El mapa internacional funciona de manera independiente: al seleccionar España, Francia, Italia, Chile o Argentina actualiza la explicación, el estado visual y los atributos de accesibilidad del país activo.
 
