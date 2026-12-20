@@ -462,7 +462,7 @@ if (documentaryReader) {
 
   const pageUrl = (page) => {
     const volume = volumes[activeVolume];
-    return `assets/memoria-documental/${volume.directory}/pagina-${String(page).padStart(2, '0')}.webp`;
+    return `../assets/memoria-documental/${volume.directory}/pagina-${String(page).padStart(2, '0')}.webp`;
   };
 
   const lastDesktopStart = () => {

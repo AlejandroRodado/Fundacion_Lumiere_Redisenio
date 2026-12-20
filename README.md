@@ -2,9 +2,9 @@
 
 ## Abrir en local
 
-Descomprime la carpeta y abre `index.html`. La web usa HTML, CSS y JavaScript e incluye la portada, proyectos, Jornadas de Cine en Educación y Valores y los apartados de la Fundación.
+Descomprime la carpeta y abre `index.html`. Este archivo dirige automáticamente a `views/index.html`. Las páginas se encuentran en `views/`, el JavaScript compartido en `src/` y los recursos visuales en `assets/` y `style/`.
 
-La página `historia.html` incorpora un libro documental interactivo con las 70 páginas originales entregadas por Antonio Mayoralas. Está dividido en dos volúmenes y puede recorrerse pulsando los lados del libro, con los botones anterior/siguiente, mediante gestos táctiles o con las flechas del teclado.
+La página `views/historia.html` incorpora un libro documental interactivo con las 70 páginas originales entregadas por Antonio Mayoralas. Está dividido en dos volúmenes y puede recorrerse pulsando los lados del libro, con los botones anterior/siguiente, mediante gestos táctiles o con las flechas del teclado.
 
 ## Publicar conservando www.fundacionlumiere.org
 
